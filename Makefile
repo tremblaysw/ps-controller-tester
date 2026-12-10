@@ -25,11 +25,11 @@ BUILD_DIR	:= build
 TARGET_DIR	:= $(BUILD_DIR)/target
 HOST_DIR	:= $(BUILD_DIR)/host
 
-INC_DIRS	:= -Iapp -Idrivers -Ihal -Iconfig
+INC_DIRS	:= -Isrc/app -Isrc/drivers -Isrc/hal -Isrc/config
 
-SHARED_SRCS	:= $(wildcard app/*.c) $(wildcard drivers/*.c)
+SHARED_SRCS	:= $(wildcard src/app/*.c) $(wildcard src/drivers/*.c)
 
-TARGET_SRCS	:= src/main.c $(wildcard hal/*.c) $(SHARED_SRCS)
+TARGET_SRCS	:= src/main.c $(wildcard src/hal/*.c) $(SHARED_SRCS)
 TARGET_OBJS	:= $(patsubst %.c, $(TARGET_DIR)/%.o, $(TARGET_SRCS))
 TARGET_DEPS	:= $(TARGET_OBJS:.o=.d)
 
@@ -59,7 +59,7 @@ CFLAGS_HOST	:= -std=c11 -g -O0 -DUNIT_TEST -Wall -Wextra -Wpedantic \
 # Build targets
 # ========
 
-.PHONY all firmware test flash fuses clean
+.PHONY: all firmware test flash fuses clean
 
 all: firmware
 
