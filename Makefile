@@ -4,13 +4,16 @@
 
 PROJECT		:= ps_controller_tester
 MCU			:= atmega328p
-F_CPU		:= 8000000UL
+F_CPU		:= 16000000UL #8000000UL
+
+# temporarily running it at 16MHz and 115200 baud until I'm ready
+#	 to change the fuses and pull the mcu from my arduino
 
 # Using arduino uno as ISP
 AVRDUDE_MCU	:= m328p
 PROGRAMMER 	:= arduino
 PORT		:= /dev/ttyUSB0
-BAUD		:= 19200
+BAUD		:= 115200 #19200
 
 # Fuses: 8MHz internal oscillator, full speed. No bootloader. 2.7v BOD
 LFUSE		:= 0xE2
