@@ -1,0 +1,111 @@
+# ========
+# Project & HW Config
+# ========
+
+PROJECT		:= ps_controller_tester
+MCU			:= atmega328p
+F_CPU		:= 8000000UL
+
+# Using arduino uno as ISP
+AVRDUDE_MCU	:= m328p
+PROGRAMMER 	:= arduino
+PORT		:= /dev/ttyUSB0
+BAUD		:= 19200
+
+# Fuses: 8MHz internal oscillator, full speed. No bootloader. 2.7v BOD
+LFUSE		:= 0xE2
+HFUSE		:= 0xD9
+EFUSE		:= 0xFD
+
+# ========
+# Directories & Source
+# ========
+
+BUILD_DIR	:= build
+TARGET_DIR	:= $(BUILD_DIR)/target
+HOST_DIR	:= $(BUILD_DIR)/host
+
+INC_DIRS	:= -Iapp -Idrivers -Ihal -Iconfig
+
+SHARED_SRCS	:= $(wildcard app/*.c) $(wildcard drivers/*.c)
+
+TARGET_SRCS	:= src/main.c $(wildcard hal/*.c) $(SHARED_SRCS)
+TARGET_OBJS	:= $(patsubst %.c, $(TARGET_DIR)/%.o, $(TARGET_SRCS))
+TARGET_DEPS	:= $(TARGET_OBJS:.o=.d)
+
+HOST_SRCS	:= $(wildcard test/*.c) $(wildcard test/mocks/*.c) lib/unity/unity.c $(SHARED_SRCS)
+HOST_OBJS	:= $(patsubst %.c, $(HOST_DIR)/%.o, $(HOST_SRCS))
+HOST_DEPS	:= $(HOST_OBJS:.o=.d)
+
+
+# ========
+# Toolchain & compiler flags
+# ========
+
+CC_AVR		:= avr-gcc
+OBJCOPY		:= avr-objcopy
+SIZE		:= avr-size
+AVRDUDE		:= avrdude
+
+CFLAGS_AVR	:= -mmcu=$(MCU) -DF_CPU=$(F_CPU) -Os -std=c11 -Wall -Wextra -Wpedantic \
+				-ffunction-sections -fdata-sections -MMD -MP $(INC_DIRS)
+LDFLAGS_AVR	:= -mmcu=$(MCU) -Wl,--gc-sections
+
+CC_HOST		:= gcc
+CFLAGS_HOST	:= -std=c11 -g -O0 -DUNIT_TEST -Wall -Wextra -Wpedantic \
+				-MMD -MP $(INC_DIRS) -Itest/mocks -Ilib/unity
+
+# ========
+# Build targets
+# ========
+
+.PHONY all firmware test flash fuses clean
+
+all: firmware
+
+# AVR Firmware
+firmware: $(TARGET_DIR)/$(PROJECT).hex
+
+$(TARGET_DIR)/$(PROJECT).hex: $(TARGET_DIR)/$(PROJECT).elf
+	$(OBJCOPY) -O ihex -R .eeprom $< $@
+	@echo "--- Memory Usage ---"
+	$(SIZE) --format=avr --mcu=$(MCU) $<
+
+$(TARGET_DIR)/$(PROJECT).elf: $(TARGET_OBJS)
+	@mkdir -p $(dir $@)
+	$(CC_AVR) $(LDFLAGS_AVR) $^ -o $@
+
+$(TARGET_DIR)/%.o: %.c
+	@mkdir -p $(dir $@)
+	$(CC_AVR) $(CFLAGS_AVR) -c $< -o $@
+
+
+# Host-side testing
+test: $(HOST_DIR)/test_runner
+	@echo "--- Running Host Unit Tests ---"
+	./$(HOST_DIR)/test_runner
+
+$(HOST_DIR)/test_runner: $(HOST_OBJS)
+	@mkdir -p $(dir $@)
+	$(CC_HOST) $^ -o $@
+
+$(HOST_DIR)/%.o: %.c
+	@mkdir -p $(dir $@)
+	$(CC_HOST) $(CFLAGS_HOST) -c $< -o $@
+
+
+# Flashing HW & fuse programming
+flash: $(TARGET_DIR)/$(PROJECT).hex
+	$(AVRDUDE) -c $(PROGRAMMER) -p $(AVRDUDE_MCU) -P $(PORT) -b $(BAUD) \
+	-U flash:w:$<:i
+
+fuses:
+	$(AVRDUDE) -c $(PROGRAMMER) -p $(AVRDUDE_MCU) -P $(PORT) -b $(BAUD) \
+	-U lfuse:w:$(LFUSE):m -U hfuse:w:$(HFUSE):m -U efuse:w:$(EFUSE):m
+
+
+clean:
+	rm -rf $(BUILD_DIR)
+
+# include auto-generated header dependency files
+-include $(TARGET_DEPS) $(HOST_DEPS)

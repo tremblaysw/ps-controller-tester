@@ -1,0 +1,12 @@
+build/
+*.o
+*.d
+*.elf
+*.hex
+*.bin
+*.eep
+*.lss
+*.sym
+*.map
+
+.vscode/
