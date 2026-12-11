@@ -1,13 +1,38 @@
 #include "hal_uart.h"
 #include "hal_timer.h"
 #include "hal_gpio.h"
+#include "hal_spi.h"
 
+void lcd_send_byte(uint8_t data, bool is_command)
+{
+    hal_gpio_write(HAL_PIN_LCD_RS, is_command ? HAL_GPIO_LOW : HAL_GPIO_HIGH);
+    hal_gpio_write(HAL_PIN_SR_RCLK, HAL_GPIO_LOW);
+
+    hal_spi_transfer(data);
+
+    hal_gpio_write(HAL_PIN_SR_RCLK, HAL_GPIO_HIGH);
+    hal_gpio_write(HAL_PIN_SR_RCLK, HAL_GPIO_LOW);
+
+    hal_gpio_write(HAL_PIN_LCD_EN, HAL_GPIO_HIGH);
+    hal_timer_delay_us(5);
+    hal_gpio_write(HAL_PIN_LCD_EN, HAL_GPIO_LOW);
+
+    if (is_command && (data == 0x01 || data == 0x02))
+    {
+        hal_timer_delay_us(2000);
+    }
+    else
+    {
+        hal_timer_delay_us(50);
+    }
+}
 
 int main(void)
 {
     hal_gpio_init();
     hal_uart_init(38400);
     hal_timer_init();
+    hal_spi_init();
 
     uint32_t last_time_ms = hal_timer_get_ms();
     uint32_t current_time_ms = 0UL;
@@ -20,6 +45,22 @@ int main(void)
     hal_gpio_state_t up_state = hal_gpio_read(HAL_PIN_BTN_UP);
     hal_gpio_state_t up_last_state = up_state;
 
+    hal_spi_config_t spi_config = {
+        .prescaler = HAL_SPI_PRESCALER_64,
+        .data_order = HAL_SPI_ORDER_MSB,
+        .mode = HAL_SPI_MODE_0
+    };
+
+    hal_spi_configure(&spi_config);
+
+    hal_timer_delay_us(50000);
+    lcd_send_byte(0x38, true);
+    lcd_send_byte(0x0C, true);
+    lcd_send_byte(0x06, true);
+    lcd_send_byte(0x01, true);
+
+    lcd_send_byte('H', false);
+    lcd_send_byte('I', false);
 
     while (1)
     {
