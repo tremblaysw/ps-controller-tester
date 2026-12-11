@@ -44,6 +44,7 @@ void hal_uart_put_hex8(uint8_t val)
     uint8_t upper = (val >> 4) & 0x0F;
     uint8_t lower = val & 0x0F;
 
+    hal_uart_puts("0x");
     hal_uart_putc(convert_nibble_to_hex(upper));
     hal_uart_putc(convert_nibble_to_hex(lower));
 }
