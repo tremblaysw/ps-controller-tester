@@ -12,7 +12,7 @@ F_CPU		:= 16000000UL #8000000UL
 # Using arduino uno as ISP
 AVRDUDE_MCU	:= m328p
 PROGRAMMER 	:= arduino
-PORT		:= /dev/ttyUSB0
+PORT		:= /dev/ttyACM0
 BAUD		:= 115200 #19200
 
 # Fuses: 8MHz internal oscillator, full speed. No bootloader. 2.7v BOD
