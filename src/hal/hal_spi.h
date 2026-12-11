@@ -16,16 +16,16 @@ typedef enum
 
 typedef enum
 {
-    HAL_SPI_MSB = 0,
-    HAL_SPI_LSB = 1
+    HAL_SPI_ORDER_MSB = 0,
+    HAL_SPI_ORDER_LSB = 1
 } hal_spi_data_order_t;
 
 typedef enum
 {
-    HAL_SPI_MODE0 = 0x0,
-    HAL_SPI_MODE1 = 0x1,
-    HAL_SPI_MODE2 = 0x2,
-    HAL_SPI_MODE3 = 0x3
+    HAL_SPI_MODE_0 = 0x0,
+    HAL_SPI_MODE_1 = 0x1,
+    HAL_SPI_MODE_2 = 0x2,
+    HAL_SPI_MODE_3 = 0x3
 } hal_spi_mode_t;
 
 typedef struct
