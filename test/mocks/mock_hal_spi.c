@@ -1,0 +1,82 @@
+#include "mock_hal_spi.h"
+
+
+#define MOCK_SPI_BUFFER_SIZE 32U
+
+static uint8_t tx_buffer[MOCK_SPI_BUFFER_SIZE] = {0};
+static uint8_t tx_count = 0U;
+
+static uint8_t rx_buffer[MOCK_SPI_BUFFER_SIZE] = {0};
+static uint8_t rx_count = 0U;
+static uint8_t rx_index = 0U;
+
+static hal_spi_config_t last_config = {0};
+
+
+void hal_spi_init(void)
+{
+}
+
+void hal_spi_configure(const hal_spi_config_t *config)
+{
+    if (config == NULL) { return; }
+
+    last_config = *config;
+}
+
+uint8_t hal_spi_transfer(uint8_t tx_byte)
+{
+    if (tx_count < MOCK_SPI_BUFFER_SIZE)
+    {
+        tx_buffer[tx_count++] = tx_byte;
+    }
+
+    uint8_t rx_byte = 0x00;
+    if (rx_count)
+    {
+        rx_byte = rx_buffer[rx_index++];
+        rx_index %= rx_count;
+    }
+
+    return rx_byte;
+}
+
+void mock_hal_spi_reset(void)
+{
+    tx_count = 0U;
+
+    rx_count = 0U;
+    rx_index = 0U;
+
+    last_config = (hal_spi_config_t){0};
+}
+
+hal_spi_config_t mock_hal_spi_get_last_config(void)
+{
+    return last_config;
+}
+
+uint8_t mock_hal_spi_get_tx_count(void)
+{
+    return tx_count;
+}
+
+uint8_t mock_hal_spi_get_tx_byte(uint8_t index)
+{
+    return index >= tx_count ? 0x00 : tx_buffer[index];
+}
+
+void mock_hal_spi_set_rx_data(const uint8_t *data, uint8_t len)
+{
+    if (data == NULL || len == 0) { return; }
+
+    uint8_t copy_len = len > MOCK_SPI_BUFFER_SIZE ? MOCK_SPI_BUFFER_SIZE : len;
+
+    rx_count = copy_len;
+    rx_index = 0U;
+
+    for (uint8_t i = 0; i < copy_len; i++)
+    {
+        rx_buffer[i] = data[i];
+    }
+}
