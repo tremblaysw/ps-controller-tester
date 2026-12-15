@@ -3,9 +3,10 @@
 #include "mock_hal_gpio.h"
 #include "app_config.h"
 
+
 void setUp(void)
 {
-    hal_gpio_init();
+    mock_hal_gpio_reset();
     btn_driver_init();
 }
 
