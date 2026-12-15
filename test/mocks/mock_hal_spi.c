@@ -48,7 +48,7 @@ void mock_hal_spi_reset(void)
     rx_count = 0U;
     rx_index = 0U;
 
-    last_config = (hal_spi_config_t){0};
+    last_config = (hal_spi_config_t){.data_order = HAL_SPI_ORDER_LSB, .mode = HAL_SPI_MODE_1};
 }
 
 hal_spi_config_t mock_hal_spi_get_last_config(void)
