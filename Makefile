@@ -4,7 +4,7 @@
 
 PROJECT		:= ps_controller_tester
 MCU			:= atmega328p
-F_CPU		:= 16000000UL #8000000UL
+F_CPU		:= 16000000UL#8000000UL
 
 # temporarily running it at 16MHz and 115200 baud until I'm ready
 #	 to change the fuses and pull the mcu from my arduino
@@ -13,7 +13,7 @@ F_CPU		:= 16000000UL #8000000UL
 AVRDUDE_MCU	:= m328p
 PROGRAMMER 	:= arduino
 PORT		:= /dev/ttyACM0
-BAUD		:= 115200 #19200
+BAUD		:= 115200#19200
 
 # Fuses: 8MHz internal oscillator, full speed. No bootloader. 2.7v BOD
 LFUSE		:= 0xE2
@@ -36,9 +36,12 @@ TARGET_SRCS	:= src/main.c $(wildcard src/hal/*.c) $(SHARED_SRCS)
 TARGET_OBJS	:= $(patsubst %.c, $(TARGET_DIR)/%.o, $(TARGET_SRCS))
 TARGET_DEPS	:= $(TARGET_OBJS:.o=.d)
 
-HOST_SRCS	:= $(wildcard test/*.c) $(wildcard test/mocks/*.c) lib/unity/unity.c $(SHARED_SRCS)
-HOST_OBJS	:= $(patsubst %.c, $(HOST_DIR)/%.o, $(HOST_SRCS))
-HOST_DEPS	:= $(HOST_OBJS:.o=.d)
+TEST_SRCS	:= $(wildcard test/test_*.c)
+TEST_BINS	:= $(patsubst test/%.c, $(HOST_DIR)/%, $(TEST_SRCS))
+
+MOCK_SRCS	:= $(wildcard test/mocks/*.c) lib/unity/unity.c $(SHARED_SRCS)
+MOCK_OBJS	:= $(patsubst %.c, $(HOST_DIR)/%.o, $(MOCK_SRCS))
+HOST_DEPS	:= $(MOCK_OBJS:.o=.d) $(patsubst test/%.c, $(HOST_DIR)/test/%.d, $(TEST_SRCS))
 
 
 # ========
@@ -84,11 +87,13 @@ $(TARGET_DIR)/%.o: %.c
 
 
 # Host-side testing
-test: $(HOST_DIR)/test_runner
+test: $(TEST_BINS)
 	@echo "--- Running Host Unit Tests ---"
-	./$(HOST_DIR)/test_runner
+	@for runner in $(TEST_BINS); do \
+		./$$runner || exit 1; \
+	done
 
-$(HOST_DIR)/test_runner: $(HOST_OBJS)
+$(HOST_DIR)/test_%: $(HOST_DIR)/test/test_%.o $(MOCK_OBJS)
 	@mkdir -p $(dir $@)
 	$(CC_HOST) $^ -o $@
 
