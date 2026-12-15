@@ -19,7 +19,7 @@ void hal_spi_init(void)
 
 void hal_spi_configure(const hal_spi_config_t *config)
 {
-    if (config == NULL) { return; }
+    if (!config) { return; }
 
     last_config = *config;
 }
@@ -68,7 +68,7 @@ uint8_t mock_hal_spi_get_tx_byte(uint8_t index)
 
 void mock_hal_spi_set_rx_data(const uint8_t *data, uint8_t len)
 {
-    if (data == NULL || len == 0) { return; }
+    if (!data || len == 0) { return; }
 
     uint8_t copy_len = len > MOCK_SPI_BUFFER_SIZE ? MOCK_SPI_BUFFER_SIZE : len;
 
