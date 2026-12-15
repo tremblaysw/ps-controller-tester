@@ -32,6 +32,7 @@ void test_sr_74hc595_driver_write_configures_spi_msb_first_and_mode_0(void)
     sr_write(TEST_BYTE);
 
     hal_spi_config_t actual_config = mock_hal_spi_get_last_config();
+    TEST_ASSERT_EQUAL_INT(HAL_SPI_PRESCALER_4, actual_config.prescaler);
     TEST_ASSERT_EQUAL_INT(HAL_SPI_ORDER_MSB, actual_config.data_order);
     TEST_ASSERT_EQUAL_INT(HAL_SPI_MODE_0, actual_config.mode);
 }
