@@ -22,6 +22,19 @@ static void advance_updates(uint8_t count)
     }
 }
 
+void test_btn_driver_init_clears_pending_events_and_state(void)
+{
+    mock_hal_gpio_set_pin(HAL_PIN_BTN_UP, HAL_GPIO_LOW);
+    advance_updates(BTN_DEBOUNCE_SAMPLES);
+
+    btn_driver_init();
+
+    TEST_ASSERT_EQUAL_INT(BTN_EVENT_NONE, btn_driver_get_event());
+    advance_updates(BTN_DEBOUNCE_SAMPLES);
+
+    TEST_ASSERT_EQUAL_INT(BTN_EVENT_UP_PRESSED, btn_driver_get_event());
+}
+
 void test_btn_driver_returns_none_when_idle(void)
 {
     advance_updates(BTN_DEBOUNCE_SAMPLES);
@@ -131,6 +144,7 @@ int main(void)
 {
     UNITY_BEGIN();
 
+    RUN_TEST(test_btn_driver_init_clears_pending_events_and_state);
     RUN_TEST(test_btn_driver_returns_none_when_idle);
     RUN_TEST(test_btn_driver_returns_up_pressed_event_when_up_pressed);
     RUN_TEST(test_btn_driver_returns_sel_pressed_event_when_sel_pressed);
