@@ -2,6 +2,7 @@
 #include "hal_utils.h"
 #include "board_config.h"
 
+
 void hal_gpio_init(void)
 {
     // outputs

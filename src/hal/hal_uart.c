@@ -2,6 +2,7 @@
 #include "hal_utils.h"
 #include "board_config.h"
 
+
 #define UART_OVERSAMPLE_NORMAL 16UL
 
 void hal_uart_init(uint32_t baud)

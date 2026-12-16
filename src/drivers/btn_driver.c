@@ -2,6 +2,7 @@
 #include "hal_gpio.h"
 #include "app_config.h"
 
+
 typedef struct
 {
     bool is_pressed_stable;

@@ -2,6 +2,7 @@
 #include "hal_utils.h"
 #include "board_config.h"
 
+
 void hal_spi_init(void)
 {
     SET_BIT(SPI_DDR, SPI_SS_PIN);

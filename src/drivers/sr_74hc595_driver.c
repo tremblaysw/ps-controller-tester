@@ -2,6 +2,7 @@
 #include "hal_spi.h"
 #include "hal_gpio.h"
 
+
 static const hal_spi_config_t spi_config = {
     .prescaler = HAL_SPI_PRESCALER_4,
     .data_order = HAL_SPI_ORDER_MSB,

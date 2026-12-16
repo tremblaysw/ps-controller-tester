@@ -3,6 +3,7 @@
 
 #include "port.h"
 
+
 typedef enum
 {
     HAL_SPI_PRESCALER_4 = 0x0,

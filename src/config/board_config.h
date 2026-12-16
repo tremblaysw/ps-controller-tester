@@ -3,6 +3,7 @@
 
 #include "port.h"
 
+
 #ifndef __AVR__
 #error "board_config.h is target-specific and must not be included in host builds."
 #endif //__AVR__
