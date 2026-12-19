@@ -1,9 +1,9 @@
 #include "mock_hal_gpio.h"
 
 
-#define MOCK_GPIO_LOG_SIZE 64U
+#define MOCK_GPIO_LOG_SIZE 64u
 
-static uint8_t log_count = 0U;
+static uint8_t log_count = 0u;
 static struct
 {
     hal_gpio_pin_t pin;

@@ -9,7 +9,7 @@
 #endif //__AVR__
 
 #ifndef F_CPU
-#define F_CPU 8000000UL
+#define F_CPU 8000000ul
 #endif //F_CPU
 
 #define SPI_PORT PORTB

@@ -119,7 +119,7 @@ void test_btn_driver_ignores_bounce_shorter_than_threshold(void)
 {
     mock_hal_gpio_set_pin(HAL_PIN_BTN_UP, HAL_GPIO_LOW);
 
-    advance_updates(BTN_DEBOUNCE_SAMPLES - 1U);
+    advance_updates(BTN_DEBOUNCE_SAMPLES - 1u);
 
     mock_hal_gpio_set_pin(HAL_PIN_BTN_UP, HAL_GPIO_HIGH);
     btn_driver_update();

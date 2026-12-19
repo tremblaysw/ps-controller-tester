@@ -1,14 +1,14 @@
 #include "mock_hal_spi.h"
 
 
-#define MOCK_SPI_BUFFER_SIZE 32U
+#define MOCK_SPI_BUFFER_SIZE 32u
 
 static uint8_t tx_buffer[MOCK_SPI_BUFFER_SIZE] = {0};
-static uint8_t tx_count = 0U;
+static uint8_t tx_count = 0u;
 
 static uint8_t rx_buffer[MOCK_SPI_BUFFER_SIZE] = {0};
-static uint8_t rx_count = 0U;
-static uint8_t rx_index = 0U;
+static uint8_t rx_count = 0u;
+static uint8_t rx_index = 0u;
 
 static hal_spi_config_t last_config = {0};
 
@@ -43,10 +43,10 @@ uint8_t hal_spi_transfer(uint8_t tx_byte)
 
 void mock_hal_spi_reset(void)
 {
-    tx_count = 0U;
+    tx_count = 0u;
 
-    rx_count = 0U;
-    rx_index = 0U;
+    rx_count = 0u;
+    rx_index = 0u;
 
     last_config = (hal_spi_config_t){
         .prescaler = HAL_SPI_PRESCALER_16,
@@ -77,7 +77,7 @@ void mock_hal_spi_set_rx_data(const uint8_t *data, uint8_t len)
     uint8_t copy_len = len > MOCK_SPI_BUFFER_SIZE ? MOCK_SPI_BUFFER_SIZE : len;
 
     rx_count = copy_len;
-    rx_index = 0U;
+    rx_index = 0u;
 
     for (uint8_t i = 0; i < copy_len; i++)
     {

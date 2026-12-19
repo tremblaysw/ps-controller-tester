@@ -3,11 +3,11 @@
 #include "board_config.h"
 
 
-#define UART_OVERSAMPLE_NORMAL 16UL
+#define UART_OVERSAMPLE_NORMAL 16ul
 
 void hal_uart_init(uint32_t baud)
 {
-    uint16_t ubrr = (uint16_t)((F_CPU / (UART_OVERSAMPLE_NORMAL * baud)) - 1UL);
+    uint16_t ubrr = (uint16_t)((F_CPU / (UART_OVERSAMPLE_NORMAL * baud)) - 1ul);
 
     UBRR0H = (uint8_t)(ubrr >> 8);
     UBRR0L = (uint8_t)(ubrr & 0xFF);
