@@ -6,7 +6,7 @@
 
 typedef enum
 {
-    PSC_TYPE_NONE = 0U,
+    PSC_TYPE_NONE = 0u,
     PSC_TYPE_DIGITAL,
     PSC_TYPE_DUALSHOCK1,
     PSC_TYPE_DUALSHOCK2,
@@ -17,27 +17,27 @@ typedef enum
 
 typedef enum
 {
-    PSC_BTN_MSK_SELECT   = 1U << 0,
-    PSC_BTN_MSK_L3       = 1U << 1,
-    PSC_BTN_MSK_R3       = 1U << 2,
-    PSC_BTN_MSK_START    = 1U << 3,
-    PSC_BTN_MSK_UP       = 1U << 4,
-    PSC_BTN_MSK_RIGHT    = 1U << 5,
-    PSC_BTN_MSK_DOWN     = 1U << 6,
-    PSC_BTN_MSK_LEFT     = 1U << 7,
-    PSC_BTN_MSK_L2       = 1U << 8,
-    PSC_BTN_MSK_R2       = 1U << 9,
-    PSC_BTN_MSK_L1       = 1U << 10,
-    PSC_BTN_MSK_R1       = 1U << 11,
-    PSC_BTN_MSK_TRIANGLE = 1U << 12,
-    PSC_BTN_MSK_CIRCLE   = 1U << 13,
-    PSC_BTN_MSK_CROSS    = 1U << 14,
-    PSC_BTN_MSK_SQUARE   = 1U << 15
+    PSC_BTN_MSK_SELECT   = 1u << 0,
+    PSC_BTN_MSK_L3       = 1u << 1,
+    PSC_BTN_MSK_R3       = 1u << 2,
+    PSC_BTN_MSK_START    = 1u << 3,
+    PSC_BTN_MSK_UP       = 1u << 4,
+    PSC_BTN_MSK_RIGHT    = 1u << 5,
+    PSC_BTN_MSK_DOWN     = 1u << 6,
+    PSC_BTN_MSK_LEFT     = 1u << 7,
+    PSC_BTN_MSK_L2       = 1u << 8,
+    PSC_BTN_MSK_R2       = 1u << 9,
+    PSC_BTN_MSK_L1       = 1u << 10,
+    PSC_BTN_MSK_R1       = 1u << 11,
+    PSC_BTN_MSK_TRIANGLE = 1u << 12,
+    PSC_BTN_MSK_CIRCLE   = 1u << 13,
+    PSC_BTN_MSK_CROSS    = 1u << 14,
+    PSC_BTN_MSK_SQUARE   = 1u << 15
 } psc_button_mask_t;
 
 typedef enum
 {
-    PSC_PRESSURE_RIGHT = 0U,
+    PSC_PRESSURE_RIGHT = 0u,
     PSC_PRESSURE_LEFT,
     PSC_PRESSURE_UP,
     PSC_PRESSURE_DOWN,
