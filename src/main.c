@@ -20,13 +20,13 @@ int main(void)
     btn_driver_init();
     lcd_init();
 
-    lcd_set_cursor(0U, 0U);
+    lcd_set_cursor(0u, 0u);
     lcd_puts("PSC Tester");
 
-    lcd_set_cursor(1U, 0U);
+    lcd_set_cursor(1u, 0u);
     lcd_puts("Ready!");
 
-    uint32_t last_btn_tick = 0U;
+    uint32_t last_btn_tick = 0u;
 
     while (1)
     {
@@ -41,7 +41,7 @@ int main(void)
 
             if (event != BTN_EVENT_NONE)
             {
-                lcd_set_cursor(1U, 0U);
+                lcd_set_cursor(1u, 0u);
                 switch(event)
                 {
                     case BTN_EVENT_UP_PRESSED:

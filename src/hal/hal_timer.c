@@ -20,7 +20,7 @@ void hal_timer_init(void)
     SET_BIT(TCCR0B, CS00);
     SET_BIT(TCCR0B, CS01);
 
-    OCR0A = ((F_CPU / 64UL) / 1000UL) - 1UL;
+    OCR0A = ((F_CPU / 64ul) / 1000ul) - 1ul;
 
     SET_BIT(TIMSK0, OCIE0A);
     sei();

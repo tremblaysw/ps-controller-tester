@@ -27,7 +27,7 @@ static void update_btn_state(bool is_pressed, btn_state_t *state, btn_event_t pr
     {
         if (++state->sample_counter >= BTN_DEBOUNCE_SAMPLES)
         {
-            state->sample_counter = 0U;
+            state->sample_counter = 0u;
             state->is_pressed_stable = is_pressed;
             if (is_pressed)
             {
@@ -37,7 +37,7 @@ static void update_btn_state(bool is_pressed, btn_state_t *state, btn_event_t pr
     }
     else
     {
-        state->sample_counter = 0U;
+        state->sample_counter = 0u;
     }
 }
 

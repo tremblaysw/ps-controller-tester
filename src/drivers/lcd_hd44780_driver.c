@@ -5,9 +5,9 @@
 #include "app_config.h"
 
 
-#define POWER_UP_DELAY_US 40000U
-#define CLEAR_HOME_DELAY_US 2000U
-#define WRITE_DELAY_US 50U
+#define POWER_UP_DELAY_US 40000u
+#define CLEAR_HOME_DELAY_US 2000u
+#define WRITE_DELAY_US 50u
 
 #define CLEAR_CMD 0x01
 #define HOME_CMD 0x02
@@ -58,7 +58,7 @@ void lcd_set_cursor(uint8_t row, uint8_t col)
 {
     if (row >= LCD_ROWS || col >= LCD_COLS) { return; }
 
-    lcd_send_byte((row == 0U ? CURSOR_ROW_0_CMD : CURSOR_ROW_1_CMD) + col, true);
+    lcd_send_byte((row == 0u ? CURSOR_ROW_0_CMD : CURSOR_ROW_1_CMD) + col, true);
 }
 
 void lcd_putc(char c)
@@ -70,7 +70,7 @@ void lcd_puts(const char *str)
 {
     if (!str) { return; }
 
-    uint8_t count = 0U;
+    uint8_t count = 0u;
     while (*str && count < LCD_COLS)
     {
         count++;
