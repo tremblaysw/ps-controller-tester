@@ -10,3 +10,5 @@ build/
 *.map
 
 .vscode/
+.cache/
+compile_commands.json
