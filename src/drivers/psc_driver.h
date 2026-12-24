@@ -17,22 +17,22 @@ typedef enum
 
 typedef enum
 {
-    PSC_BTN_MSK_SELECT   = 1u << 0,
-    PSC_BTN_MSK_L3       = 1u << 1,
-    PSC_BTN_MSK_R3       = 1u << 2,
-    PSC_BTN_MSK_START    = 1u << 3,
-    PSC_BTN_MSK_UP       = 1u << 4,
-    PSC_BTN_MSK_RIGHT    = 1u << 5,
-    PSC_BTN_MSK_DOWN     = 1u << 6,
-    PSC_BTN_MSK_LEFT     = 1u << 7,
-    PSC_BTN_MSK_L2       = 1u << 8,
-    PSC_BTN_MSK_R2       = 1u << 9,
-    PSC_BTN_MSK_L1       = 1u << 10,
-    PSC_BTN_MSK_R1       = 1u << 11,
-    PSC_BTN_MSK_TRIANGLE = 1u << 12,
-    PSC_BTN_MSK_CIRCLE   = 1u << 13,
-    PSC_BTN_MSK_CROSS    = 1u << 14,
-    PSC_BTN_MSK_SQUARE   = 1u << 15
+    PSC_BTN_MASK_SELECT   = 1u << 0,
+    PSC_BTN_MASK_L3       = 1u << 1,
+    PSC_BTN_MASK_R3       = 1u << 2,
+    PSC_BTN_MASK_START    = 1u << 3,
+    PSC_BTN_MASK_UP       = 1u << 4,
+    PSC_BTN_MASK_RIGHT    = 1u << 5,
+    PSC_BTN_MASK_DOWN     = 1u << 6,
+    PSC_BTN_MASK_LEFT     = 1u << 7,
+    PSC_BTN_MASK_L2       = 1u << 8,
+    PSC_BTN_MASK_R2       = 1u << 9,
+    PSC_BTN_MASK_L1       = 1u << 10,
+    PSC_BTN_MASK_R1       = 1u << 11,
+    PSC_BTN_MASK_TRIANGLE = 1u << 12,
+    PSC_BTN_MASK_CIRCLE   = 1u << 13,
+    PSC_BTN_MASK_CROSS    = 1u << 14,
+    PSC_BTN_MASK_SQUARE   = 1u << 15
 } psc_button_mask_t;
 
 typedef enum
