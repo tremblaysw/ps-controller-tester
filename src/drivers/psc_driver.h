@@ -15,25 +15,24 @@ typedef enum
 
 } psc_type_t;
 
-typedef enum
-{
-    PSC_BTN_MASK_SELECT   = 1u << 0,
-    PSC_BTN_MASK_L3       = 1u << 1,
-    PSC_BTN_MASK_R3       = 1u << 2,
-    PSC_BTN_MASK_START    = 1u << 3,
-    PSC_BTN_MASK_UP       = 1u << 4,
-    PSC_BTN_MASK_RIGHT    = 1u << 5,
-    PSC_BTN_MASK_DOWN     = 1u << 6,
-    PSC_BTN_MASK_LEFT     = 1u << 7,
-    PSC_BTN_MASK_L2       = 1u << 8,
-    PSC_BTN_MASK_R2       = 1u << 9,
-    PSC_BTN_MASK_L1       = 1u << 10,
-    PSC_BTN_MASK_R1       = 1u << 11,
-    PSC_BTN_MASK_TRIANGLE = 1u << 12,
-    PSC_BTN_MASK_CIRCLE   = 1u << 13,
-    PSC_BTN_MASK_CROSS    = 1u << 14,
-    PSC_BTN_MASK_SQUARE   = 1u << 15
-} psc_button_mask_t;
+typedef uint16_t psc_button_mask_t;
+
+#define PSC_BTN_MASK_SELECT     ((uint16_t) (1u << 0u))
+#define PSC_BTN_MASK_L3         ((uint16_t) (1u << 1u))
+#define PSC_BTN_MASK_R3         ((uint16_t) (1u << 2u))
+#define PSC_BTN_MASK_START      ((uint16_t) (1u << 3u))
+#define PSC_BTN_MASK_UP         ((uint16_t) (1u << 4u))
+#define PSC_BTN_MASK_RIGHT      ((uint16_t) (1u << 5u))
+#define PSC_BTN_MASK_DOWN       ((uint16_t) (1u << 6u))
+#define PSC_BTN_MASK_LEFT       ((uint16_t) (1u << 7u))
+#define PSC_BTN_MASK_L2         ((uint16_t) (1u << 8u))
+#define PSC_BTN_MASK_R2         ((uint16_t) (1u << 9u))
+#define PSC_BTN_MASK_L1         ((uint16_t) (1u << 10u))
+#define PSC_BTN_MASK_R1         ((uint16_t) (1u << 11u))
+#define PSC_BTN_MASK_TRIANGLE   ((uint16_t) (1u << 12u))
+#define PSC_BTN_MASK_CIRCLE     ((uint16_t) (1u << 13u))
+#define PSC_BTN_MASK_CROSS      ((uint16_t) (1u << 14u))
+#define PSC_BTN_MASK_SQUARE     ((uint16_t) (1u << 15u))
 
 typedef enum
 {
