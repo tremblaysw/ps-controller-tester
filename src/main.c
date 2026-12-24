@@ -15,7 +15,7 @@ int main(void)
     hal_gpio_init();
     hal_timer_init();
     hal_spi_init();
-    hal_uart_init(38400);
+    hal_uart_init(38400u);
 
     btn_driver_init();
     lcd_init();
@@ -28,7 +28,7 @@ int main(void)
 
     uint32_t last_btn_tick = 0u;
 
-    while (1)
+    while (1u)
     {
         uint32_t now = hal_timer_get_ms();
 
@@ -42,22 +42,22 @@ int main(void)
             if (event != BTN_EVENT_NONE)
             {
                 lcd_set_cursor(1u, 0u);
-                switch(event)
+                switch (event)
                 {
-                    case BTN_EVENT_UP_PRESSED:
-                        lcd_puts("UP Pressed      ");
-                        hal_uart_puts("UP Pressed\r\n");
-                        break;
-                    case BTN_EVENT_SEL_PRESSED:
-                        lcd_puts("SEL Pressed     ");
-                        hal_uart_puts("SEL Pressed\r\n");
-                        break;
-                    case BTN_EVENT_DN_PRESSED:
-                        lcd_puts("DN Pressed      ");
-                        hal_uart_puts("DN Pressed\r\n");
-                        break;
-                    default:
-                        break;
+                case BTN_EVENT_UP_PRESSED:
+                    lcd_puts("UP Pressed      ");
+                    hal_uart_puts("UP Pressed\r\n");
+                    break;
+                case BTN_EVENT_SEL_PRESSED:
+                    lcd_puts("SEL Pressed     ");
+                    hal_uart_puts("SEL Pressed\r\n");
+                    break;
+                case BTN_EVENT_DN_PRESSED:
+                    lcd_puts("DN Pressed      ");
+                    hal_uart_puts("DN Pressed\r\n");
+                    break;
+                default:
+                    break;
                 }
             }
         }

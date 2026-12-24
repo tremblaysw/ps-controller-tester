@@ -1,8 +1,8 @@
-#include "unity.h"
-#include "sr_74hc595_driver.h"
+#include "app_config.h"
 #include "mock_hal_gpio.h"
 #include "mock_hal_spi.h"
-#include "app_config.h"
+#include "sr_74hc595_driver.h"
+#include "unity.h"
 
 
 void setUp(void)
@@ -15,14 +15,14 @@ void tearDown(void)
 {
 }
 
-#define TEST_BYTE 0xA5
+#define TEST_BYTE 0xA5u
 
 void test_sr_74hc595_driver_init_shifts_0x00_and_sets_rclk_pin_low(void)
 {
     sr_init();
 
-    TEST_ASSERT_EQUAL_INT(1, mock_hal_spi_get_tx_count());
-    TEST_ASSERT_EQUAL_INT(0x00, mock_hal_spi_get_tx_byte(0));
+    TEST_ASSERT_EQUAL_INT(1u, mock_hal_spi_get_tx_count());
+    TEST_ASSERT_EQUAL_INT(0x00u, mock_hal_spi_get_tx_byte(0u));
     TEST_ASSERT_EQUAL_INT(HAL_GPIO_LOW, hal_gpio_read(HAL_PIN_SR_RCLK));
 }
 
@@ -43,20 +43,20 @@ void test_sr_74hc595_driver_write_sends_byte_and_pulses_rclk_high_then_low(void)
     mock_hal_gpio_reset();
     sr_write(TEST_BYTE);
 
-    TEST_ASSERT_EQUAL_INT(2, mock_hal_spi_get_tx_count());
-    TEST_ASSERT_EQUAL_INT(TEST_BYTE, mock_hal_spi_get_tx_byte(1));
+    TEST_ASSERT_EQUAL_INT(2u, mock_hal_spi_get_tx_count());
+    TEST_ASSERT_EQUAL_INT(TEST_BYTE, mock_hal_spi_get_tx_byte(1u));
 
     uint8_t gpio_write_count = mock_hal_gpio_get_write_count();
-    TEST_ASSERT_EQUAL_INT(2, gpio_write_count);
+    TEST_ASSERT_EQUAL_INT(2u, gpio_write_count);
 
     hal_gpio_pin_t pin;
     hal_gpio_state_t state;
 
-    mock_hal_gpio_get_write_entry(0, &pin, &state);
+    mock_hal_gpio_get_write_entry(0u, &pin, &state);
     TEST_ASSERT_EQUAL_INT(HAL_PIN_SR_RCLK, pin);
     TEST_ASSERT_EQUAL_INT(HAL_GPIO_HIGH, state);
 
-    mock_hal_gpio_get_write_entry(1, &pin, &state);
+    mock_hal_gpio_get_write_entry(1u, &pin, &state);
     TEST_ASSERT_EQUAL_INT(HAL_PIN_SR_RCLK, pin);
     TEST_ASSERT_EQUAL_INT(HAL_GPIO_LOW, state);
 }

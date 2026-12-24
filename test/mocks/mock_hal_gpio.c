@@ -14,7 +14,7 @@ static hal_gpio_state_t pin_states[HAL_PIN_COUNT];
 
 void hal_gpio_init(void)
 {
-    for (uint8_t i = 0; i < HAL_PIN_COUNT; i++)
+    for (uint8_t i = 0u; i < HAL_PIN_COUNT; i++)
     {
         pin_states[i] = HAL_GPIO_HIGH;
     }
@@ -47,7 +47,7 @@ hal_gpio_state_t hal_gpio_read(hal_gpio_pin_t pin)
 
 void mock_hal_gpio_reset(void)
 {
-    log_count = 0;
+    log_count = 0u;
     hal_gpio_init();
 }
 

@@ -1,9 +1,9 @@
 #ifndef PORT_H
 #define PORT_H
 
-#include <stdint.h>
-#include <stdbool.h>
-#include <stddef.h>
+#include <stdbool.h> // IWYU pragma: export
+#include <stddef.h>  // IWYU pragma: export
+#include <stdint.h>  // IWYU pragma: export
 
 
 #ifdef __AVR__
@@ -12,4 +12,4 @@
 
 #endif //__AVR__
 
-#endif //PORT_H
+#endif // PORT_H

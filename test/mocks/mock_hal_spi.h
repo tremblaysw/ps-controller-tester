@@ -13,4 +13,4 @@ uint8_t mock_hal_spi_get_tx_byte(uint8_t index);
 
 void mock_hal_spi_set_rx_data(const uint8_t *data, uint8_t len);
 
-#endif //MOCK_HAL_SPI_H
+#endif // MOCK_HAL_SPI_H

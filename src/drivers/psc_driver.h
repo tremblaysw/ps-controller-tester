@@ -17,22 +17,22 @@ typedef enum
 
 typedef uint16_t psc_button_mask_t;
 
-#define PSC_BTN_MASK_SELECT     ((uint16_t) (1u << 0u))
-#define PSC_BTN_MASK_L3         ((uint16_t) (1u << 1u))
-#define PSC_BTN_MASK_R3         ((uint16_t) (1u << 2u))
-#define PSC_BTN_MASK_START      ((uint16_t) (1u << 3u))
-#define PSC_BTN_MASK_UP         ((uint16_t) (1u << 4u))
-#define PSC_BTN_MASK_RIGHT      ((uint16_t) (1u << 5u))
-#define PSC_BTN_MASK_DOWN       ((uint16_t) (1u << 6u))
-#define PSC_BTN_MASK_LEFT       ((uint16_t) (1u << 7u))
-#define PSC_BTN_MASK_L2         ((uint16_t) (1u << 8u))
-#define PSC_BTN_MASK_R2         ((uint16_t) (1u << 9u))
-#define PSC_BTN_MASK_L1         ((uint16_t) (1u << 10u))
-#define PSC_BTN_MASK_R1         ((uint16_t) (1u << 11u))
-#define PSC_BTN_MASK_TRIANGLE   ((uint16_t) (1u << 12u))
-#define PSC_BTN_MASK_CIRCLE     ((uint16_t) (1u << 13u))
-#define PSC_BTN_MASK_CROSS      ((uint16_t) (1u << 14u))
-#define PSC_BTN_MASK_SQUARE     ((uint16_t) (1u << 15u))
+#define PSC_BTN_MASK_SELECT   ((uint16_t)(1u << 0u))
+#define PSC_BTN_MASK_L3       ((uint16_t)(1u << 1u))
+#define PSC_BTN_MASK_R3       ((uint16_t)(1u << 2u))
+#define PSC_BTN_MASK_START    ((uint16_t)(1u << 3u))
+#define PSC_BTN_MASK_UP       ((uint16_t)(1u << 4u))
+#define PSC_BTN_MASK_RIGHT    ((uint16_t)(1u << 5u))
+#define PSC_BTN_MASK_DOWN     ((uint16_t)(1u << 6u))
+#define PSC_BTN_MASK_LEFT     ((uint16_t)(1u << 7u))
+#define PSC_BTN_MASK_L2       ((uint16_t)(1u << 8u))
+#define PSC_BTN_MASK_R2       ((uint16_t)(1u << 9u))
+#define PSC_BTN_MASK_L1       ((uint16_t)(1u << 10u))
+#define PSC_BTN_MASK_R1       ((uint16_t)(1u << 11u))
+#define PSC_BTN_MASK_TRIANGLE ((uint16_t)(1u << 12u))
+#define PSC_BTN_MASK_CIRCLE   ((uint16_t)(1u << 13u))
+#define PSC_BTN_MASK_CROSS    ((uint16_t)(1u << 14u))
+#define PSC_BTN_MASK_SQUARE   ((uint16_t)(1u << 15u))
 
 typedef enum
 {
@@ -65,4 +65,4 @@ void psc_update(void);
 void psc_set_rumble(uint8_t small_motor, uint8_t large_motor);
 const psc_state_t *psc_get_state(void);
 
-#endif //PSC_DRIVER_H
+#endif // PSC_DRIVER_H

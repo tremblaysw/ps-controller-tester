@@ -16,4 +16,4 @@ void btn_driver_init(void);
 void btn_driver_update(void);
 btn_event_t btn_driver_get_event(void);
 
-#endif //BTN_DRIVER_H
+#endif // BTN_DRIVER_H

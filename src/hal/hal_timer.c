@@ -1,13 +1,13 @@
 #include "hal_timer.h"
-#include "hal_utils.h"
 #include "board_config.h"
+#include "hal_utils.h"
 
 #include <avr/interrupt.h>
 #include <util/atomic.h>
 #include <util/delay.h>
 
 
-static volatile uint32_t sys_ticks_ms = 0;
+static volatile uint32_t sys_ticks_ms = 0u;
 
 ISR(TIMER0_COMPA_vect)
 {
@@ -42,6 +42,6 @@ void hal_timer_delay_us(uint16_t us)
 {
     while (us--)
     {
-        _delay_us(1);
+        _delay_us(1u);
     }
 }

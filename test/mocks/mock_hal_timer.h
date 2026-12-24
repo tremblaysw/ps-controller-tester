@@ -8,4 +8,4 @@ void mock_hal_timer_reset(void);
 void mock_hal_timer_advance_ms(uint32_t ms);
 uint32_t mock_hal_timer_get_total_delay_us(void);
 
-#endif //MOCK_HAL_TIMER_H
+#endif // MOCK_HAL_TIMER_H

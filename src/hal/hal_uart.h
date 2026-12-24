@@ -9,4 +9,4 @@ void hal_uart_putc(char c);
 void hal_uart_puts(const char *str);
 void hal_uart_put_hex8(uint8_t val);
 
-#endif //HAL_UART_H
+#endif // HAL_UART_H

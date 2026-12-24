@@ -1,7 +1,7 @@
-#include "unity.h"
+#include "app_config.h"
 #include "btn_driver.h"
 #include "mock_hal_gpio.h"
-#include "app_config.h"
+#include "unity.h"
 
 
 void setUp(void)
@@ -16,7 +16,7 @@ void tearDown(void)
 
 static void advance_updates(uint8_t count)
 {
-    for (uint8_t i = 0; i < count; i++)
+    for (uint8_t i = 0u; i < count; i++)
     {
         btn_driver_update();
     }

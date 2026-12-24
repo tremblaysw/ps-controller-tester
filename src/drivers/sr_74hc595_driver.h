@@ -7,4 +7,4 @@
 void sr_init(void);
 void sr_write(uint8_t data);
 
-#endif //SR_74HC595_DRIVER_H
+#endif // SR_74HC595_DRIVER_H

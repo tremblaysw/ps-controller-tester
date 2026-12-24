@@ -1,6 +1,6 @@
 #include "btn_driver.h"
-#include "hal_gpio.h"
 #include "app_config.h"
+#include "hal_gpio.h"
 
 
 typedef struct

@@ -94,7 +94,7 @@ static void psc_state_reset(void)
 
 static uint8_t psc_transfer_packet(uint8_t *data, uint8_t length)
 {
-    if (!data || length == 0) { return 0u; }
+    if (!data || length == 0u) { return 0u; }
 
     hal_spi_configure(&spi_config);
     hal_gpio_write(HAL_PIN_PSC_ATT, HAL_GPIO_LOW);

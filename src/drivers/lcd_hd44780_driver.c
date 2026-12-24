@@ -1,21 +1,21 @@
 #include "lcd_hd44780_driver.h"
-#include "sr_74hc595_driver.h"
+#include "app_config.h"
 #include "hal_gpio.h"
 #include "hal_timer.h"
-#include "app_config.h"
+#include "sr_74hc595_driver.h"
 
 
-#define POWER_UP_DELAY_US 40000u
+#define POWER_UP_DELAY_US   40000u
 #define CLEAR_HOME_DELAY_US 2000u
-#define WRITE_DELAY_US 50u
+#define WRITE_DELAY_US      50u
 
-#define CLEAR_CMD 0x01
-#define HOME_CMD 0x02
-#define FUNCTION_SET_CMD 0x38
-#define DISPLAY_CTRL_CMD 0x0C
-#define ENTRY_MODE_SET_CMD 0x06
-#define CURSOR_ROW_0_CMD 0x80
-#define CURSOR_ROW_1_CMD 0xC0
+#define CLEAR_CMD           0x01u
+#define HOME_CMD            0x02u
+#define FUNCTION_SET_CMD    0x38u
+#define DISPLAY_CTRL_CMD    0x0Cu
+#define ENTRY_MODE_SET_CMD  0x06u
+#define CURSOR_ROW_0_CMD    0x80u
+#define CURSOR_ROW_1_CMD    0xC0u
 
 static void lcd_send_byte(uint8_t data, bool is_command)
 {
@@ -24,7 +24,7 @@ static void lcd_send_byte(uint8_t data, bool is_command)
     sr_write(data);
 
     hal_gpio_write(HAL_PIN_LCD_EN, HAL_GPIO_HIGH);
-    hal_timer_delay_us(5);
+    hal_timer_delay_us(5u);
     hal_gpio_write(HAL_PIN_LCD_EN, HAL_GPIO_LOW);
 
     if (is_command && (data == CLEAR_CMD || data == HOME_CMD))

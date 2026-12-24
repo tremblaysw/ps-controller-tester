@@ -1,6 +1,6 @@
 #include "hal_spi.h"
-#include "hal_utils.h"
 #include "board_config.h"
+#include "hal_utils.h"
 
 
 void hal_spi_init(void)
@@ -18,14 +18,14 @@ void hal_spi_configure(const hal_spi_config_t *config)
 {
     if (!config) { return; }
 
-    WRITE_BIT(SPCR, SPR0, config->prescaler & 0x1);
-    WRITE_BIT(SPCR, SPR1, (config->prescaler >> 1) & 0x1);
-    WRITE_BIT(SPSR, SPI2X, (config->prescaler >> 2) & 0x1);
+    WRITE_BIT(SPCR, SPR0, config->prescaler & 0x1u);
+    WRITE_BIT(SPCR, SPR1, (config->prescaler >> 1u) & 0x1u);
+    WRITE_BIT(SPSR, SPI2X, (config->prescaler >> 2u) & 0x1u);
 
     WRITE_BIT(SPCR, DORD, config->data_order);
 
-    WRITE_BIT(SPCR, CPHA, config->mode & 0x1);
-    WRITE_BIT(SPCR, CPOL, (config->mode >> 1) & 0x1);
+    WRITE_BIT(SPCR, CPHA, config->mode & 0x1u);
+    WRITE_BIT(SPCR, CPOL, (config->mode >> 1u) & 0x1u);
 }
 
 uint8_t hal_spi_transfer(uint8_t tx_byte)

@@ -1,16 +1,16 @@
-#include "unity.h"
+#include "app_config.h"
 #include "lcd_hd44780_driver.h"
 #include "mock_hal_gpio.h"
 #include "mock_hal_spi.h"
 #include "mock_hal_timer.h"
-#include "app_config.h"
+#include "unity.h"
 #include <string.h>
 
 
 #define POWER_UP_DELAY_US 40000u
-#define CLEAR_DELAY_US 2000u
-#define WRITE_DELAY_US 50u
-#define CLEAR_CMD 0x01
+#define CLEAR_DELAY_US    2000u
+#define WRITE_DELAY_US    50u
+#define CLEAR_CMD         0x01u
 
 void setUp(void)
 {
@@ -32,11 +32,11 @@ void test_lcd_driver_init_waits_for_power_up_and_sends_init_sequence(void)
     TEST_ASSERT_GREATER_OR_EQUAL_UINT32(POWER_UP_DELAY_US + CLEAR_DELAY_US, mock_hal_timer_get_total_delay_us());
 
     TEST_ASSERT_EQUAL_UINT8(5u, mock_hal_spi_get_tx_count());
-    TEST_ASSERT_EQUAL_HEX8(0x00, mock_hal_spi_get_tx_byte(0u));  // from sr_init clearing the shift register
-    TEST_ASSERT_EQUAL_HEX8(0x38, mock_hal_spi_get_tx_byte(1u));  // function set: 8-bit, 2-line, 5x8 font
-    TEST_ASSERT_EQUAL_HEX8(0x0C, mock_hal_spi_get_tx_byte(2u));  // display on, cursor off, blink off
-    TEST_ASSERT_EQUAL_HEX8(CLEAR_CMD, mock_hal_spi_get_tx_byte(3u));  // clear display
-    TEST_ASSERT_EQUAL_HEX8(0x06, mock_hal_spi_get_tx_byte(4u));  // entry mode: increment cursor, no shift
+    TEST_ASSERT_EQUAL_HEX8(0x00u, mock_hal_spi_get_tx_byte(0u));      // from sr_init clearing the shift register
+    TEST_ASSERT_EQUAL_HEX8(0x38u, mock_hal_spi_get_tx_byte(1u));      // function set: 8-bit, 2-line, 5x8 font
+    TEST_ASSERT_EQUAL_HEX8(0x0Cu, mock_hal_spi_get_tx_byte(2u));      // display on, cursor off, blink off
+    TEST_ASSERT_EQUAL_HEX8(CLEAR_CMD, mock_hal_spi_get_tx_byte(3u)); // clear display
+    TEST_ASSERT_EQUAL_HEX8(0x06u, mock_hal_spi_get_tx_byte(4u));      // entry mode: increment cursor, no shift
 
     hal_gpio_pin_t pin;
     hal_gpio_state_t state;
@@ -120,7 +120,7 @@ void test_lcd_driver_set_cursor_sends_ddram_address_for_row_0(void)
     TEST_ASSERT_EQUAL_INT(HAL_GPIO_LOW, state);
 
     TEST_ASSERT_EQUAL_UINT8(1u, mock_hal_spi_get_tx_count());
-    TEST_ASSERT_EQUAL_HEX8(0x80 + 2u, mock_hal_spi_get_tx_byte(0u));
+    TEST_ASSERT_EQUAL_HEX8(0x80u + 2u, mock_hal_spi_get_tx_byte(0u));
 }
 
 void test_lcd_driver_set_cursor_sends_ddram_address_for_row_1(void)
@@ -135,7 +135,7 @@ void test_lcd_driver_set_cursor_sends_ddram_address_for_row_1(void)
     TEST_ASSERT_EQUAL_INT(HAL_GPIO_LOW, state);
 
     TEST_ASSERT_EQUAL_UINT8(1u, mock_hal_spi_get_tx_count());
-    TEST_ASSERT_EQUAL_HEX8(0xC0 + 7u, mock_hal_spi_get_tx_byte(0u));
+    TEST_ASSERT_EQUAL_HEX8(0xC0u + 7u, mock_hal_spi_get_tx_byte(0u));
 }
 
 void test_lcd_driver_set_cursor_ignores_out_of_bounds_coordinates(void)

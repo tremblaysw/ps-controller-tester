@@ -1,24 +1,24 @@
-#include "unity.h"
-#include "psc_driver.h"
+#include "app_config.h"
 #include "mock_hal_gpio.h"
 #include "mock_hal_spi.h"
 #include "mock_hal_timer.h"
-#include "app_config.h"
+#include "psc_driver.h"
+#include "unity.h"
 #include <string.h>
 
 
-#define PSX_ID 0x41u
-#define DS_CONFIG_ID 0xF3u
-#define DS1_ID 0x73u
-#define DS2_ID 0x79u
-#define HEADER_END 0x5Au
-#define STICK_CENTER 0x80u
-#define POLL_CMD 0x42u
-#define CONFIG_MODE_CMD 0x43u
-#define ANALOG_MODE_CMD 0x44u
-#define ENABLE_RUMBLE_CMD 0x4Du
+#define PSX_ID              0x41u
+#define DS_CONFIG_ID        0xF3u
+#define DS1_ID              0x73u
+#define DS2_ID              0x79u
+#define HEADER_END          0x5Au
+#define STICK_CENTER        0x80u
+#define POLL_CMD            0x42u
+#define CONFIG_MODE_CMD     0x43u
+#define ANALOG_MODE_CMD     0x44u
+#define ENABLE_RUMBLE_CMD   0x4Du
 #define ENABLE_PRESSURE_CMD 0x4Fu
-#define ACK_TIMEOUT_US 100u
+#define ACK_TIMEOUT_US      100u
 
 void setUp(void)
 {
@@ -30,7 +30,6 @@ void setUp(void)
 
 void tearDown(void)
 {
-
 }
 
 static void assert_psc_state(psc_state_t expected, const psc_state_t *actual)
@@ -48,7 +47,7 @@ static void assert_psc_state(psc_state_t expected, const psc_state_t *actual)
 
 static psc_state_t make_clean_psc_state(void)
 {
-    return (psc_state_t) {
+    return (psc_state_t){
         .is_connected = false,
         .type = PSC_TYPE_NONE,
         .buttons = 0u,
@@ -76,7 +75,7 @@ static void complete_dualshock_discovery(const uint8_t *final_poll_rx, uint8_t f
     psc_update();
 
     mock_hal_spi_set_rx_data(config_mode_rx, PSC_PACKET_LENGTH_ANALOG);
-    for(uint8_t i = 1u; i < 6u; i++) { psc_update(); }
+    for (uint8_t i = 1u; i < 6u; i++) { psc_update(); }
 
     mock_hal_spi_reset();
     mock_hal_spi_set_rx_data(final_poll_rx, final_length);

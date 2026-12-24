@@ -19,12 +19,12 @@ typedef enum
 
 typedef enum
 {
-    HAL_GPIO_LOW = 0,
-    HAL_GPIO_HIGH = 1
+    HAL_GPIO_LOW = 0u,
+    HAL_GPIO_HIGH = 1u
 } hal_gpio_state_t;
 
 void hal_gpio_init(void);
 void hal_gpio_write(hal_gpio_pin_t pin, hal_gpio_state_t state);
 hal_gpio_state_t hal_gpio_read(hal_gpio_pin_t pin);
 
-#endif //HAL_GPIO_H
+#endif // HAL_GPIO_H
