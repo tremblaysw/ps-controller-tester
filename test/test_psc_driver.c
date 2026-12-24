@@ -18,7 +18,7 @@
 #define ANALOG_MODE_CMD 0x44u
 #define ENABLE_RUMBLE_CMD 0x4Du
 #define ENABLE_PRESSURE_CMD 0x4Fu
-#define ACK_TIMEOUT_MS 100u
+#define ACK_TIMEOUT_US 100u
 
 void setUp(void)
 {
