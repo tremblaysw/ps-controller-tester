@@ -37,7 +37,7 @@ void hal_uart_puts(const char *str)
 
 static char convert_nibble_to_hex(uint8_t nibble)
 {
-    return nibble < 10u ? ('0' + nibble) : ('A' + nibble - 10u);
+    return nibble < 10u ? (uint8_t)('0' + nibble) : ('A' + nibble - 10u);
 }
 
 void hal_uart_put_hex8(uint8_t val)
