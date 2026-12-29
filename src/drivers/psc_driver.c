@@ -358,6 +358,7 @@ void psc_update(void)
 
         switch (psc_state.type)
         {
+        default:
         case PSC_TYPE_DIGITAL:
         case PSC_TYPE_UNKNOWN:
             packet_length = PSC_PACKET_LENGTH_DIGITAL;
