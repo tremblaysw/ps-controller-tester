@@ -10,7 +10,8 @@
 
 typedef enum
 {
-    UI_SCREEN_DISCONNECTED = 0u,
+    UI_SCREEN_WELCOME = 0u,
+    UI_SCREEN_DISCONNECTED,
     UI_SCREEN_INFO,
     UI_SCREEN_BUTTONS,
     UI_SCREEN_STICKS,
@@ -44,9 +45,11 @@ typedef struct
     ui_rumble_mode_t rumble_mode;
     uint8_t rumble_small;
     uint8_t rumble_large;
+    uint32_t welcome_elapsed_ms;
 } ui_fsm_state_t;
 
 void ui_fsm_init(void);
+void ui_fsm_handle_tick(uint32_t elapsed_ms);
 void ui_fsm_handle_input(ui_input_t input);
 void ui_fsm_handle_psc_state(const psc_state_t *psc_state);
 const ui_fsm_state_t *ui_fsm_get_state(void);
