@@ -43,17 +43,17 @@ void test_lcd_driver_init_waits_for_power_up_and_sends_init_sequence(void)
 
     // 0 to 2 from sr_init
     TEST_ASSERT_TRUE(mock_hal_gpio_get_write_entry(3u, &pin, &state));
-    TEST_ASSERT_EQUAL_INT(HAL_PIN_LCD_RS, pin);
-    TEST_ASSERT_EQUAL_INT(HAL_GPIO_LOW, state);
+    TEST_ASSERT_EQUAL_UINT8(HAL_PIN_LCD_RS, pin);
+    TEST_ASSERT_EQUAL_UINT8(HAL_GPIO_LOW, state);
 
     // 4 and 5 from sr_write(0x38);
     TEST_ASSERT_TRUE(mock_hal_gpio_get_write_entry(6u, &pin, &state));
-    TEST_ASSERT_EQUAL_INT(HAL_PIN_LCD_EN, pin);
-    TEST_ASSERT_EQUAL_INT(HAL_GPIO_HIGH, state);
+    TEST_ASSERT_EQUAL_UINT8(HAL_PIN_LCD_EN, pin);
+    TEST_ASSERT_EQUAL_UINT8(HAL_GPIO_HIGH, state);
 
     TEST_ASSERT_TRUE(mock_hal_gpio_get_write_entry(7u, &pin, &state));
-    TEST_ASSERT_EQUAL_INT(HAL_PIN_LCD_EN, pin);
-    TEST_ASSERT_EQUAL_INT(HAL_GPIO_LOW, state);
+    TEST_ASSERT_EQUAL_UINT8(HAL_PIN_LCD_EN, pin);
+    TEST_ASSERT_EQUAL_UINT8(HAL_GPIO_LOW, state);
 }
 
 void test_lcd_driver_putc_sets_rs_high_transfers_char_and_pulses_en_high_then_low(void)
@@ -64,20 +64,20 @@ void test_lcd_driver_putc_sets_rs_high_transfers_char_and_pulses_en_high_then_lo
     hal_gpio_state_t state;
 
     TEST_ASSERT_TRUE(mock_hal_gpio_get_write_entry(0u, &pin, &state));
-    TEST_ASSERT_EQUAL_INT(HAL_PIN_LCD_RS, pin);
-    TEST_ASSERT_EQUAL_INT(HAL_GPIO_HIGH, state);
+    TEST_ASSERT_EQUAL_UINT8(HAL_PIN_LCD_RS, pin);
+    TEST_ASSERT_EQUAL_UINT8(HAL_GPIO_HIGH, state);
 
     TEST_ASSERT_EQUAL_UINT8(1u, mock_hal_spi_get_tx_count());
     TEST_ASSERT_EQUAL_HEX8((uint8_t)'A', mock_hal_spi_get_tx_byte(0u));
 
     // 1 and 2 from sr_write('A')
     TEST_ASSERT_TRUE(mock_hal_gpio_get_write_entry(3u, &pin, &state));
-    TEST_ASSERT_EQUAL_INT(HAL_PIN_LCD_EN, pin);
-    TEST_ASSERT_EQUAL_INT(HAL_GPIO_HIGH, state);
+    TEST_ASSERT_EQUAL_UINT8(HAL_PIN_LCD_EN, pin);
+    TEST_ASSERT_EQUAL_UINT8(HAL_GPIO_HIGH, state);
 
     TEST_ASSERT_TRUE(mock_hal_gpio_get_write_entry(4u, &pin, &state));
-    TEST_ASSERT_EQUAL_INT(HAL_PIN_LCD_EN, pin);
-    TEST_ASSERT_EQUAL_INT(HAL_GPIO_LOW, state);
+    TEST_ASSERT_EQUAL_UINT8(HAL_PIN_LCD_EN, pin);
+    TEST_ASSERT_EQUAL_UINT8(HAL_GPIO_LOW, state);
 
     TEST_ASSERT_GREATER_OR_EQUAL_UINT32(WRITE_DELAY_US, mock_hal_timer_get_total_delay_us());
 }
@@ -90,20 +90,20 @@ void test_lcd_driver_clear_sets_rs_low_sends_0x01_waits_for_clear_delay_and_puls
     hal_gpio_state_t state;
 
     TEST_ASSERT_TRUE(mock_hal_gpio_get_write_entry(0u, &pin, &state));
-    TEST_ASSERT_EQUAL_INT(HAL_PIN_LCD_RS, pin);
-    TEST_ASSERT_EQUAL_INT(HAL_GPIO_LOW, state);
+    TEST_ASSERT_EQUAL_UINT8(HAL_PIN_LCD_RS, pin);
+    TEST_ASSERT_EQUAL_UINT8(HAL_GPIO_LOW, state);
 
     TEST_ASSERT_EQUAL_UINT8(1u, mock_hal_spi_get_tx_count());
     TEST_ASSERT_EQUAL_HEX8(CLEAR_CMD, mock_hal_spi_get_tx_byte(0u));
 
     // 1 and 2 from sr_write(0x01)
     TEST_ASSERT_TRUE(mock_hal_gpio_get_write_entry(3u, &pin, &state));
-    TEST_ASSERT_EQUAL_INT(HAL_PIN_LCD_EN, pin);
-    TEST_ASSERT_EQUAL_INT(HAL_GPIO_HIGH, state);
+    TEST_ASSERT_EQUAL_UINT8(HAL_PIN_LCD_EN, pin);
+    TEST_ASSERT_EQUAL_UINT8(HAL_GPIO_HIGH, state);
 
     TEST_ASSERT_TRUE(mock_hal_gpio_get_write_entry(4u, &pin, &state));
-    TEST_ASSERT_EQUAL_INT(HAL_PIN_LCD_EN, pin);
-    TEST_ASSERT_EQUAL_INT(HAL_GPIO_LOW, state);
+    TEST_ASSERT_EQUAL_UINT8(HAL_PIN_LCD_EN, pin);
+    TEST_ASSERT_EQUAL_UINT8(HAL_GPIO_LOW, state);
 
     TEST_ASSERT_GREATER_OR_EQUAL_UINT32(CLEAR_DELAY_US, mock_hal_timer_get_total_delay_us());
 }
@@ -116,8 +116,8 @@ void test_lcd_driver_set_cursor_sends_ddram_address_for_row_0(void)
     hal_gpio_state_t state;
 
     TEST_ASSERT_TRUE(mock_hal_gpio_get_write_entry(0u, &pin, &state));
-    TEST_ASSERT_EQUAL_INT(HAL_PIN_LCD_RS, pin);
-    TEST_ASSERT_EQUAL_INT(HAL_GPIO_LOW, state);
+    TEST_ASSERT_EQUAL_UINT8(HAL_PIN_LCD_RS, pin);
+    TEST_ASSERT_EQUAL_UINT8(HAL_GPIO_LOW, state);
 
     TEST_ASSERT_EQUAL_UINT8(1u, mock_hal_spi_get_tx_count());
     TEST_ASSERT_EQUAL_HEX8(0x80u + 2u, mock_hal_spi_get_tx_byte(0u));
@@ -131,8 +131,8 @@ void test_lcd_driver_set_cursor_sends_ddram_address_for_row_1(void)
     hal_gpio_state_t state;
 
     TEST_ASSERT_TRUE(mock_hal_gpio_get_write_entry(0u, &pin, &state));
-    TEST_ASSERT_EQUAL_INT(HAL_PIN_LCD_RS, pin);
-    TEST_ASSERT_EQUAL_INT(HAL_GPIO_LOW, state);
+    TEST_ASSERT_EQUAL_UINT8(HAL_PIN_LCD_RS, pin);
+    TEST_ASSERT_EQUAL_UINT8(HAL_GPIO_LOW, state);
 
     TEST_ASSERT_EQUAL_UINT8(1u, mock_hal_spi_get_tx_count());
     TEST_ASSERT_EQUAL_HEX8(0xC0u + 7u, mock_hal_spi_get_tx_byte(0u));
@@ -158,8 +158,8 @@ void test_lcd_puts_transfers_each_character_with_rs_high(void)
     hal_gpio_state_t state;
 
     TEST_ASSERT_TRUE(mock_hal_gpio_get_write_entry(0u, &pin, &state));
-    TEST_ASSERT_EQUAL_INT(HAL_PIN_LCD_RS, pin);
-    TEST_ASSERT_EQUAL_INT(HAL_GPIO_HIGH, state);
+    TEST_ASSERT_EQUAL_UINT8(HAL_PIN_LCD_RS, pin);
+    TEST_ASSERT_EQUAL_UINT8(HAL_GPIO_HIGH, state);
 
     TEST_ASSERT_EQUAL_UINT8(len, mock_hal_spi_get_tx_count());
 
@@ -187,8 +187,8 @@ void test_lcd_driver_puts_truncates_strings_longer_than_lcd_cols(void)
     hal_gpio_state_t state;
 
     TEST_ASSERT_TRUE(mock_hal_gpio_get_write_entry(0u, &pin, &state));
-    TEST_ASSERT_EQUAL_INT(HAL_PIN_LCD_RS, pin);
-    TEST_ASSERT_EQUAL_INT(HAL_GPIO_HIGH, state);
+    TEST_ASSERT_EQUAL_UINT8(HAL_PIN_LCD_RS, pin);
+    TEST_ASSERT_EQUAL_UINT8(HAL_GPIO_HIGH, state);
 
     TEST_ASSERT_EQUAL_UINT8(LCD_COLS, mock_hal_spi_get_tx_count());
 
