@@ -77,3 +77,8 @@ void lcd_puts(const char *str)
         lcd_putc(*str++);
     }
 }
+
+void lcd_create_char(uint8_t location, const uint8_t charmap[LCD_CUSTOM_CHAR_ROWS])
+{
+
+}
