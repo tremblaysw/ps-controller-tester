@@ -1,3 +1,4 @@
+#include "app_config.h"
 #include "psc_driver.h"
 #include "ui_fsm.h"
 #include "unity.h"
@@ -100,13 +101,16 @@ static void navigate_to_screen(ui_screen_t target_screen)
 }
 
 
-void test_ui_fsm_init_starts_in_disconnected_state_with_rumble_off(void)
+void test_ui_fsm_init_starts_in_welcome_state_with_rumble_off(void)
 {
     ui_fsm_init();
 
     const ui_fsm_state_t *state = ui_fsm_get_state();
 
-    assert_ui_state_disconnected(state);
+    ui_fsm_state_t expected = make_disconnected_ui_state();
+    expected.active_screen = UI_SCREEN_WELCOME;
+
+    assert_ui_state(expected, state);
 }
 
 void test_ui_fsm_transitions_to_info_screen_when_controller_connects(void)
@@ -144,6 +148,8 @@ void test_ui_fsm_resets_to_disconnected_and_stops_rumble_on_disconnect(void)
 
 void test_ui_fsm_ignores_inputs_while_disconnected(void)
 {
+    ui_fsm_handle_tick(WELCOME_SCREEN_DURATION_MS);
+
     ui_fsm_handle_input(UI_INPUT_SELECT);
     ui_fsm_handle_input(UI_INPUT_DOWN);
     ui_fsm_handle_input(UI_INPUT_DOWN);
@@ -359,12 +365,40 @@ void test_ui_fsm_preserves_active_screen_during_ongoing_polling(void)
     TEST_ASSERT_EQUAL_UINT8(UI_SCREEN_BUTTONS, state->active_screen);
 }
 
+void test_ui_fsm_stays_on_welcome_before_duration_elapses(void)
+{
+    ui_fsm_handle_tick(WELCOME_SCREEN_DURATION_MS - 1u);
+
+    const ui_fsm_state_t *state = ui_fsm_get_state();
+    TEST_ASSERT_NOT_NULL(state);
+    TEST_ASSERT_EQUAL_UINT8(UI_SCREEN_WELCOME, state->active_screen);
+}
+
+void test_ui_fsm_transitions_from_welcome_to_disconnected_after_timeout(void)
+{
+    ui_fsm_handle_tick(WELCOME_SCREEN_DURATION_MS / 2u);
+    ui_fsm_handle_tick(WELCOME_SCREEN_DURATION_MS - WELCOME_SCREEN_DURATION_MS / 2u);
+
+    const ui_fsm_state_t *state = ui_fsm_get_state();
+    TEST_ASSERT_NOT_NULL(state);
+    TEST_ASSERT_EQUAL_UINT8(UI_SCREEN_DISCONNECTED, state->active_screen);
+}
+
+void test_ui_fsm_input_during_welcome_screen_skips_it(void)
+{
+    ui_fsm_handle_input(UI_INPUT_SELECT);
+
+    const ui_fsm_state_t *state = ui_fsm_get_state();
+    TEST_ASSERT_NOT_NULL(state);
+    TEST_ASSERT_EQUAL_UINT8(UI_SCREEN_DISCONNECTED, state->active_screen);
+}
+
 
 int main(void)
 {
     UNITY_BEGIN();
 
-    RUN_TEST(test_ui_fsm_init_starts_in_disconnected_state_with_rumble_off);
+    RUN_TEST(test_ui_fsm_init_starts_in_welcome_state_with_rumble_off);
     RUN_TEST(test_ui_fsm_transitions_to_info_screen_when_controller_connects);
     RUN_TEST(test_ui_fsm_resets_to_disconnected_and_stops_rumble_on_disconnect);
     RUN_TEST(test_ui_fsm_ignores_inputs_while_disconnected);
@@ -383,6 +417,9 @@ int main(void)
     RUN_TEST(test_ui_fsm_select_cycles_rumble_modes);
     RUN_TEST(test_ui_fsm_rumble_stops_when_leaving_rumble_screen);
     RUN_TEST(test_ui_fsm_preserves_active_screen_during_ongoing_polling);
+    RUN_TEST(test_ui_fsm_stays_on_welcome_before_duration_elapses);
+    RUN_TEST(test_ui_fsm_transitions_from_welcome_to_disconnected_after_timeout);
+    RUN_TEST(test_ui_fsm_input_during_welcome_screen_skips_it);
 
     return UNITY_END();
 }

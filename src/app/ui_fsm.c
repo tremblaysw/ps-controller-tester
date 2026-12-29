@@ -1,4 +1,5 @@
 #include "ui_fsm.h"
+#include "app_config.h"
 
 
 #define RUMBLE_OFF    0u
@@ -9,7 +10,7 @@ static ui_fsm_state_t state = { 0u };
 
 static bool is_screen_valid_for_controller(ui_screen_t screen, psc_type_t type)
 {
-    if (screen == UI_SCREEN_DISCONNECTED || screen >= UI_SCREEN_COUNT) { return false; }
+    if (screen == UI_SCREEN_WELCOME || screen == UI_SCREEN_DISCONNECTED || screen >= UI_SCREEN_COUNT) { return false; }
 
     switch (type)
     {
@@ -40,18 +41,35 @@ static void reset_subpage_and_rumble(void)
 void ui_fsm_init(void)
 {
     state = (ui_fsm_state_t){
-        .active_screen = UI_SCREEN_DISCONNECTED,
+        .active_screen = UI_SCREEN_WELCOME,
         .controller_type = PSC_TYPE_NONE,
         .sub_page = 0u,
         .rumble_mode = UI_RUMBLE_MODE_OFF,
         .rumble_small = RUMBLE_OFF,
-        .rumble_large = RUMBLE_OFF
+        .rumble_large = RUMBLE_OFF,
+        .welcome_elapsed_ms = 0u
     };
 }
+
+void ui_fsm_handle_tick(uint32_t elapsed_ms)
+{
+    if (state.active_screen == UI_SCREEN_WELCOME)
+    {
+        state.welcome_elapsed_ms += elapsed_ms;
+
+        if (state.welcome_elapsed_ms >= WELCOME_SCREEN_DURATION_MS) { state.active_screen = UI_SCREEN_DISCONNECTED; }
+    }
+}
+
 
 void ui_fsm_handle_input(ui_input_t input)
 {
     if (state.active_screen == UI_SCREEN_DISCONNECTED || input >= UI_INPUT_COUNT) { return; }
+    if (state.active_screen == UI_SCREEN_WELCOME)
+    {
+        state.active_screen = UI_SCREEN_DISCONNECTED;
+        return;
+    }
 
     if (input == UI_INPUT_SELECT)
     {
@@ -90,11 +108,16 @@ void ui_fsm_handle_psc_state(const psc_state_t *psc_state)
 {
     if (psc_state == NULL || !psc_state->is_connected)
     {
-        ui_fsm_init();
+        if (state.active_screen != UI_SCREEN_WELCOME)
+        {
+            reset_subpage_and_rumble();
+            state.controller_type = PSC_TYPE_NONE;
+            state.active_screen = UI_SCREEN_DISCONNECTED;
+        }
         return;
     }
 
-    if (state.active_screen == UI_SCREEN_DISCONNECTED || psc_state->type != state.controller_type)
+    if (state.active_screen == UI_SCREEN_WELCOME || state.active_screen == UI_SCREEN_DISCONNECTED || psc_state->type != state.controller_type)
     {
         reset_subpage_and_rumble();
         state.controller_type = psc_state->type;
