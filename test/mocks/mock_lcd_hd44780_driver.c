@@ -8,6 +8,9 @@ static uint8_t cursor_row;
 static uint8_t cursor_col;
 static uint16_t write_count;
 
+static uint8_t custom_chars[LCD_CUSTOM_CHAR_SLOTS][LCD_CUSTOM_CHAR_ROWS];
+static bool is_custom_char_written[LCD_CUSTOM_CHAR_SLOTS];
+
 static void clear_screen(void)
 {
     for (uint8_t r = 0u; r < LCD_ROWS; r++)
@@ -22,6 +25,9 @@ static void clear_screen(void)
 void lcd_init(void)
 {
     clear_screen();
+
+    memset(custom_chars, 0, sizeof(custom_chars));
+    memset(is_custom_char_written, 0, sizeof(is_custom_char_written));
     write_count = 0u;
 }
 
@@ -65,12 +71,21 @@ void lcd_puts(const char *str)
     write_count++;
 }
 
+void lcd_create_char(uint8_t location, const uint8_t charmap[LCD_CUSTOM_CHAR_ROWS])
+{
+    if (location >= LCD_CUSTOM_CHAR_SLOTS || charmap == NULL) { return; }
+
+    memcpy(custom_chars[location], charmap, LCD_CUSTOM_CHAR_ROWS);
+    is_custom_char_written[location] = true;
+    write_count++;
+}
+
 void mock_lcd_reset(void)
 {
     lcd_init();
 }
 
-const char* mock_lcd_get_line(uint8_t row)
+const char *mock_lcd_get_line(uint8_t row)
 {
     if (row >= LCD_ROWS) { return NULL; }
 
@@ -80,4 +95,12 @@ const char* mock_lcd_get_line(uint8_t row)
 uint16_t mock_lcd_get_write_count(void)
 {
     return write_count;
+}
+
+bool mock_lcd_get_custom_char(uint8_t location, uint8_t out_charmap[LCD_CUSTOM_CHAR_ROWS])
+{
+    if (location >= LCD_CUSTOM_CHAR_SLOTS || out_charmap == NULL || !is_custom_char_written[location]) { return false; }
+
+    memcpy(out_charmap, custom_chars[location], LCD_CUSTOM_CHAR_ROWS);
+    return true;
 }
