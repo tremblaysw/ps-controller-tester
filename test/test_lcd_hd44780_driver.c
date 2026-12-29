@@ -32,11 +32,11 @@ void test_lcd_driver_init_waits_for_power_up_and_sends_init_sequence(void)
     TEST_ASSERT_GREATER_OR_EQUAL_UINT32(POWER_UP_DELAY_US + CLEAR_DELAY_US, mock_hal_timer_get_total_delay_us());
 
     TEST_ASSERT_EQUAL_UINT8(5u, mock_hal_spi_get_tx_count());
-    TEST_ASSERT_EQUAL_HEX8(0x00u, mock_hal_spi_get_tx_byte(0u));      // from sr_init clearing the shift register
-    TEST_ASSERT_EQUAL_HEX8(0x38u, mock_hal_spi_get_tx_byte(1u));      // function set: 8-bit, 2-line, 5x8 font
-    TEST_ASSERT_EQUAL_HEX8(0x0Cu, mock_hal_spi_get_tx_byte(2u));      // display on, cursor off, blink off
+    TEST_ASSERT_EQUAL_HEX8(0x00u, mock_hal_spi_get_tx_byte(0u));     // from sr_init clearing the shift register
+    TEST_ASSERT_EQUAL_HEX8(0x38u, mock_hal_spi_get_tx_byte(1u));     // function set: 8-bit, 2-line, 5x8 font
+    TEST_ASSERT_EQUAL_HEX8(0x0Cu, mock_hal_spi_get_tx_byte(2u));     // display on, cursor off, blink off
     TEST_ASSERT_EQUAL_HEX8(CLEAR_CMD, mock_hal_spi_get_tx_byte(3u)); // clear display
-    TEST_ASSERT_EQUAL_HEX8(0x06u, mock_hal_spi_get_tx_byte(4u));      // entry mode: increment cursor, no shift
+    TEST_ASSERT_EQUAL_HEX8(0x06u, mock_hal_spi_get_tx_byte(4u));     // entry mode: increment cursor, no shift
 
     hal_gpio_pin_t pin;
     hal_gpio_state_t state;
@@ -220,18 +220,18 @@ void test_lcd_driver_create_char_sets_cgram_address_writes_8_rows_and_restores_d
     hal_gpio_pin_t pin;
     hal_gpio_state_t state;
 
-    // 0: RS = LOW -> CGRAM command
+    // 0: RS low -> CGRAM command
     TEST_ASSERT_TRUE(mock_hal_gpio_get_write_entry(0u, &pin, &state));
     TEST_ASSERT_EQUAL_UINT8(HAL_PIN_LCD_RS, pin);
     TEST_ASSERT_EQUAL_UINT8(HAL_GPIO_LOW, state);
 
-    // 3: after EN high/low, RS = HIGH -> glyph data
-    TEST_ASSERT_TRUE(mock_hal_gpio_get_write_entry(3u, &pin, &state));
-    TEST_ASSERT_EQUAL_UINT8(HAL_PIN_LCD_RS, pin);
+    // 5: after RS(1), sr_write(2), EN high/low(2): RS high -> glyph data
+    TEST_ASSERT_TRUE(mock_hal_gpio_get_write_entry(5u, &pin, &state));
+    TEST_ASSERT_EQUAL_UINT8(HAL_PIN_LCD_RS, pin); // line 230
     TEST_ASSERT_EQUAL_UINT8(HAL_GPIO_HIGH, state);
 
-    // 28: after 8 glyph bytes * 3 gpio writes each + entry 3, RS = LOW -> DDRAM restore command
-    TEST_ASSERT_TRUE(mock_hal_gpio_get_write_entry(28u, &pin, &state));
+    // 9: after (1 cmd + 8 glyph) bytes sent * 5 gpio writes each: RS low -> DDRAM restore command
+    TEST_ASSERT_TRUE(mock_hal_gpio_get_write_entry(45u, &pin, &state));
     TEST_ASSERT_EQUAL_UINT8(HAL_PIN_LCD_RS, pin);
     TEST_ASSERT_EQUAL_UINT8(HAL_GPIO_LOW, state);
 }

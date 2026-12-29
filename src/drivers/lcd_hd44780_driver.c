@@ -8,6 +8,7 @@
 #define POWER_UP_DELAY_US   40000u
 #define CLEAR_HOME_DELAY_US 2000u
 #define WRITE_DELAY_US      50u
+#define CGRAM_ADDR_SHIFT    3u
 
 #define CLEAR_CMD           0x01u
 #define HOME_CMD            0x02u
@@ -16,6 +17,7 @@
 #define ENTRY_MODE_SET_CMD  0x06u
 #define CURSOR_ROW_0_CMD    0x80u
 #define CURSOR_ROW_1_CMD    0xC0u
+#define CGRAM_ADDR_CMD      0x40u
 
 static void lcd_send_byte(uint8_t data, bool is_command)
 {
@@ -80,5 +82,14 @@ void lcd_puts(const char *str)
 
 void lcd_create_char(uint8_t location, const uint8_t charmap[LCD_CUSTOM_CHAR_ROWS])
 {
+    if (location >= LCD_CUSTOM_CHAR_SLOTS || charmap == NULL) { return; }
 
+    lcd_send_byte(CGRAM_ADDR_CMD | (uint8_t)(location << CGRAM_ADDR_SHIFT), true);
+
+    for (uint8_t i = 0u; i < LCD_CUSTOM_CHAR_ROWS; i++)
+    {
+        lcd_putc(charmap[i]);
+    }
+
+    lcd_set_cursor(0u, 0u);
 }
