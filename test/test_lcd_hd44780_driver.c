@@ -198,6 +198,60 @@ void test_lcd_driver_puts_truncates_strings_longer_than_lcd_cols(void)
     }
 }
 
+void test_lcd_driver_create_char_sets_cgram_address_writes_8_rows_and_restores_ddram(void)
+{
+    const uint8_t triangle_glyph[LCD_CUSTOM_CHAR_ROWS] = {
+        0x00u, 0x04u, 0x0Au, 0x0Au, 0x11u, 0x11u, 0x1Fu, 0x00u
+    };
+
+    lcd_create_char(1u, triangle_glyph);
+
+    // 1 byte CGRAM address (0x40 | (1 << 3) = 0x48) + 8 glyph rows + 1 byte DDRAM restore (0x80) = 10 bytes
+    TEST_ASSERT_EQUAL_UINT8(10u, mock_hal_spi_get_tx_count());
+    TEST_ASSERT_EQUAL_HEX8(0x48u, mock_hal_spi_get_tx_byte(0u));
+
+    for (uint8_t i = 0u; i < LCD_CUSTOM_CHAR_ROWS; i++)
+    {
+        TEST_ASSERT_EQUAL_HEX8(triangle_glyph[i], mock_hal_spi_get_tx_byte(i + 1u));
+    }
+
+    TEST_ASSERT_EQUAL_HEX8(0x80u, mock_hal_spi_get_tx_byte(9u));
+
+    hal_gpio_pin_t pin;
+    hal_gpio_state_t state;
+
+    // 0: RS = LOW -> CGRAM command
+    TEST_ASSERT_TRUE(mock_hal_gpio_get_write_entry(0u, &pin, &state));
+    TEST_ASSERT_EQUAL_UINT8(HAL_PIN_LCD_RS, pin);
+    TEST_ASSERT_EQUAL_UINT8(HAL_GPIO_LOW, state);
+
+    // 3: after EN high/low, RS = HIGH -> glyph data
+    TEST_ASSERT_TRUE(mock_hal_gpio_get_write_entry(3u, &pin, &state));
+    TEST_ASSERT_EQUAL_UINT8(HAL_PIN_LCD_RS, pin);
+    TEST_ASSERT_EQUAL_UINT8(HAL_GPIO_HIGH, state);
+
+    // 28: after 8 glyph bytes * 3 gpio writes each + entry 3, RS = LOW -> DDRAM restore command
+    TEST_ASSERT_TRUE(mock_hal_gpio_get_write_entry(28u, &pin, &state));
+    TEST_ASSERT_EQUAL_UINT8(HAL_PIN_LCD_RS, pin);
+    TEST_ASSERT_EQUAL_UINT8(HAL_GPIO_LOW, state);
+}
+
+void test_lcd_driver_create_char_ignores_invalid_location(void)
+{
+    const uint8_t dummy_glyph[LCD_CUSTOM_CHAR_ROWS] = { 0u };
+
+    lcd_create_char(LCD_CUSTOM_CHAR_SLOTS, dummy_glyph);
+
+    TEST_ASSERT_EQUAL_UINT8(0u, mock_hal_spi_get_tx_count());
+}
+
+void test_lcd_driver_create_char_ignores_null_charmap(void)
+{
+    lcd_create_char(1u, NULL);
+
+    TEST_ASSERT_EQUAL_UINT8(0u, mock_hal_spi_get_tx_count());
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -211,6 +265,9 @@ int main(void)
     RUN_TEST(test_lcd_puts_transfers_each_character_with_rs_high);
     RUN_TEST(test_lcd_puts_ignores_null_pointer);
     RUN_TEST(test_lcd_driver_puts_truncates_strings_longer_than_lcd_cols);
+    RUN_TEST(test_lcd_driver_create_char_sets_cgram_address_writes_8_rows_and_restores_ddram);
+    RUN_TEST(test_lcd_driver_create_char_ignores_invalid_location);
+    RUN_TEST(test_lcd_driver_create_char_ignores_null_charmap);
 
     return UNITY_END();
 }

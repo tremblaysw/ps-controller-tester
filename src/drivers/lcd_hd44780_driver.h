@@ -4,6 +4,7 @@
 #include "port.h"
 
 
+#define LCD_CUSTOM_CHAR_SLOTS 8u
 #define LCD_CUSTOM_CHAR_ROWS 8u
 
 void lcd_init(void);
