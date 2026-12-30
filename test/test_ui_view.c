@@ -1,45 +1,12 @@
 #include "app_config.h"
 #include "mock_lcd_hd44780_driver.h"
+#include "ui_view_assets.h"
 #include "ui_view.h"
 #include "unity.h"
 #include <stdio.h>
 
 
-#define SCREEN_WELCOME_0           "PS CTRLer Tester"
-#define SCREEN_WELCOME_1           "Initializing... "
-
-#define SCREEN_DISCONNECTED_0      " No Controller  "
-#define SCREEN_DISCONNECTED_1      " Connect PS Con "
-
-#define SCREEN_INFO_0_DIGITAL      "  PS1 Digital   "
-#define SCREEN_INFO_0_DUALSHOCK1   "  DualShock 1   "
-#define SCREEN_INFO_0_DUALSHOCK2   "  DualShock 2   "
-#define SCREEN_INFO_0_GUITAR_HERO  "  Guitar Hero   "
-#define SCREEN_INFO_0_UNKNOWN      " Unknown Device "
-#define SCREEN_INFO_1              "Ready [DOWN/UP] "
-
-#define SCREEN_BUTTONS_0_PATTERN   "Buttons: 0x%04X "
-#define SCREEN_BUTTONS_1_NONE      "None            "
-
-#define SCREEN_STICKS_0_PATTERN    " L: 0x%02X, 0x%02X  "
-#define SCREEN_STICKS_1_PATTERN    " R: 0x%02X, 0x%02X  "
-#define SCREEN_STICKS_O_GH         " Guitar Whammy  "
-#define SCREEN_STICKS_1_GH_PATTERN "  Whammy: 0x%02X  "
-
-#define SCREEN_RUMBLE_0            "  Rumble Test   "
-#define SCREEN_RUMBLE_1_OFF        "Mode: OFF [SEL] "
-#define SCREEN_RUMBLE_1_SMALL      "Mode: SM [SEL]  "
-#define SCREEN_RUMBLE_1_LARGE      "Mode: LG [SEL]  "
-#define SCREEN_RUMBLE_1_BOTH       "Mode: ALL [SEL] "
-
-#define ARRAY_LEN(arr)             ((uint8_t)(sizeof(arr) / sizeof((arr)[0u])))
-
-static const uint8_t triangle_glyph[LCD_CUSTOM_CHAR_ROWS] = {
-    0x00u, 0x04u, 0x0Au, 0x0Au, 0x11u, 0x11u, 0x1Fu, 0x00u
-};
-static const uint8_t square_glyph[LCD_CUSTOM_CHAR_ROWS] = {
-    0x00u, 0x1Fu, 0x11u, 0x11u, 0x11u, 0x11u, 0x1Fu, 0x00u
-};
+#define ARRAY_LEN(arr) ((uint8_t)(sizeof(arr) / sizeof((arr)[0u])))
 
 void setUp(void)
 {
@@ -64,10 +31,10 @@ void test_ui_view_init_registers_triangle_and_square_custom_chars(void)
     uint8_t charmap[LCD_CUSTOM_CHAR_ROWS];
 
     TEST_ASSERT_TRUE(mock_lcd_get_custom_char(1u, charmap));
-    TEST_ASSERT_EQUAL_UINT8_ARRAY(triangle_glyph, charmap, LCD_CUSTOM_CHAR_ROWS);
+    TEST_ASSERT_EQUAL_UINT8_ARRAY(ui_char_triangle, charmap, LCD_CUSTOM_CHAR_ROWS);
 
     TEST_ASSERT_TRUE(mock_lcd_get_custom_char(2u, charmap));
-    TEST_ASSERT_EQUAL_UINT8_ARRAY(square_glyph, charmap, LCD_CUSTOM_CHAR_ROWS);
+    TEST_ASSERT_EQUAL_UINT8_ARRAY(ui_char_square, charmap, LCD_CUSTOM_CHAR_ROWS);
 }
 
 void test_ui_view_renders_welcome_screen(void)
@@ -79,7 +46,7 @@ void test_ui_view_renders_welcome_screen(void)
 
     ui_view_render(&ui_state, &psc_state);
 
-    assert_lcd_screen(SCREEN_WELCOME_0, SCREEN_WELCOME_1);
+    assert_lcd_screen(UI_STRING_WELCOME_0, UI_STRING_WELCOME_1);
 }
 
 void test_ui_view_renders_disconnected_screen(void)
@@ -91,25 +58,25 @@ void test_ui_view_renders_disconnected_screen(void)
 
     ui_view_render(&ui_state, &psc_state);
 
-    assert_lcd_screen(SCREEN_DISCONNECTED_0, SCREEN_DISCONNECTED_1);
+    assert_lcd_screen(UI_STRING_DISCONNECTED_0, UI_STRING_DISCONNECTED_1);
 }
 
 void test_ui_view_renders_disconnected_screen_on_null_inputs(void)
 {
     ui_view_render(NULL, NULL);
 
-    assert_lcd_screen(SCREEN_DISCONNECTED_0, SCREEN_DISCONNECTED_1);
+    assert_lcd_screen(UI_STRING_DISCONNECTED_0, UI_STRING_DISCONNECTED_1);
 }
 
 void test_ui_view_renders_info_screen_for_each_controller_type(void)
 {
     const char info_rows_0[PSC_TYPE_COUNT][LCD_COLS + 1u] = {
-        [PSC_TYPE_NONE] = SCREEN_INFO_0_UNKNOWN,
-        [PSC_TYPE_DIGITAL] = SCREEN_INFO_0_DIGITAL,
-        [PSC_TYPE_DUALSHOCK1] = SCREEN_INFO_0_DUALSHOCK1,
-        [PSC_TYPE_DUALSHOCK2] = SCREEN_INFO_0_DUALSHOCK2,
-        [PSC_TYPE_GUITAR_HERO] = SCREEN_INFO_0_GUITAR_HERO,
-        [PSC_TYPE_UNKNOWN] = SCREEN_INFO_0_UNKNOWN
+        [PSC_TYPE_NONE] = UI_STRING_INFO_UNKNOWN,
+        [PSC_TYPE_DIGITAL] = UI_STRING_INFO_DIGITAL,
+        [PSC_TYPE_DUALSHOCK1] = UI_STRING_INFO_DUALSHOCK1,
+        [PSC_TYPE_DUALSHOCK2] = UI_STRING_INFO_DUALSHOCK2,
+        [PSC_TYPE_GUITAR_HERO] = UI_STRING_INFO_GUITAR_HERO,
+        [PSC_TYPE_UNKNOWN] = UI_STRING_INFO_UNKNOWN
     };
 
     ui_fsm_state_t ui_state = {
@@ -123,7 +90,7 @@ void test_ui_view_renders_info_screen_for_each_controller_type(void)
     {
         ui_view_render(&ui_state, &psc_state);
 
-        assert_lcd_screen(info_rows_0[psc_state.type], SCREEN_INFO_1);
+        assert_lcd_screen(info_rows_0[psc_state.type], UI_STRING_INFO_ROW_1);
     }
 }
 
@@ -136,7 +103,7 @@ void test_ui_view_renders_buttons_screen_with_hex_mask_and_button_name(void)
     } btn_test_case_t;
 
     static const btn_test_case_t test_cases[] = {
-        { 0x0000u, SCREEN_BUTTONS_1_NONE },
+        { 0x0000u, UI_STRING_BUTTONS_NONE },
         { PSC_BTN_MASK_TRIANGLE, "\x01 TRIANGLE      " },
         { PSC_BTN_MASK_CIRCLE, "O CIRCLE        " },
         { PSC_BTN_MASK_CROSS, "X CROSS         " },
@@ -163,7 +130,7 @@ void test_ui_view_renders_buttons_screen_with_hex_mask_and_button_name(void)
     for (uint8_t i = 0u; i < ARRAY_LEN(test_cases); i++)
     {
         psc_state.buttons = test_cases[i].mask;
-        snprintf(expected_row_0, sizeof(expected_row_0), SCREEN_BUTTONS_0_PATTERN, test_cases[i].mask);
+        snprintf(expected_row_0, sizeof(expected_row_0), UI_STRING_BUTTONS_PATTERN, test_cases[i].mask);
 
         ui_view_render(&ui_state, &psc_state);
 
@@ -189,8 +156,8 @@ void test_ui_view_renders_sticks_screen_for_dualshock(void)
     char expected_row_0[LCD_COLS + 1u];
     char expected_row_1[LCD_COLS + 1u];
 
-    snprintf(expected_row_0, sizeof(expected_row_0), SCREEN_STICKS_0_PATTERN, psc_state.lx, psc_state.ly);
-    snprintf(expected_row_1, sizeof(expected_row_1), SCREEN_STICKS_1_PATTERN, psc_state.rx, psc_state.ry);
+    snprintf(expected_row_0, sizeof(expected_row_0), UI_STRING_STICKS_ROW_0_PATTERN, psc_state.lx, psc_state.ly);
+    snprintf(expected_row_1, sizeof(expected_row_1), UI_STRING_STICKS_ROW_1_PATTERN, psc_state.rx, psc_state.ry);
 
     ui_view_render(&ui_state, &psc_state);
 
@@ -213,20 +180,23 @@ void test_ui_view_renders_sticks_screen_for_guitar_hero(void)
     };
 
     char expected_row_1[LCD_COLS + 1u];
-    snprintf(expected_row_1, sizeof(expected_row_1), SCREEN_STICKS_1_GH_PATTERN, psc_state.rx);
+    snprintf(expected_row_1, sizeof(expected_row_1), UI_STRING_STICKS_GH_PATTERN, psc_state.rx);
 
     ui_view_render(&ui_state, &psc_state);
 
-    assert_lcd_screen(SCREEN_STICKS_O_GH, expected_row_1);
+    assert_lcd_screen(UI_STRING_STICKS_GH_ROW_0, expected_row_1);
 }
 
 void test_ui_view_renders_all_three_pressure_pages_for_dualshock2(void)
 {
-    static const char *const expected_rows[UI_PRESSURE_PAGE_COUNT][LCD_ROWS] = {
-        { "U:11   D:22     ", "L:33   R:44     " },
-        { "\x01:55   O:66     ", "X:77   \x02:88     " },
-        { "L1:99  R1:AA    ", "L2:BB  R2:CC    " }
-    };
+    static char expected_rows[UI_PRESSURE_PAGE_COUNT][LCD_ROWS][LCD_COLS + 1u];
+
+    snprintf(expected_rows[0u][0u], LCD_COLS + 1u, UI_STRING_PRESSURE_P0_R0_PATTERN, 0x11u, 0x22u);
+    snprintf(expected_rows[0u][1u], LCD_COLS + 1u, UI_STRING_PRESSURE_P0_R1_PATTERN, 0x33u, 0x44u);
+    snprintf(expected_rows[1u][0u], LCD_COLS + 1u, UI_STRING_PRESSURE_P1_R0_PATTERN, 0x55u, 0x66u);
+    snprintf(expected_rows[1u][1u], LCD_COLS + 1u, UI_STRING_PRESSURE_P1_R1_PATTERN, 0x77u, 0x88u);
+    snprintf(expected_rows[2u][0u], LCD_COLS + 1u, UI_STRING_PRESSURE_P2_R0_PATTERN, 0x99u, 0xAAu);
+    snprintf(expected_rows[2u][1u], LCD_COLS + 1u, UI_STRING_PRESSURE_P2_R1_PATTERN, 0xBBu, 0xCCu);
 
     ui_fsm_state_t ui_state = {
         .active_screen = UI_SCREEN_PRESSURE
@@ -263,10 +233,10 @@ void test_ui_view_renders_all_three_pressure_pages_for_dualshock2(void)
 void test_ui_view_renders_rumble_screen_for_each_rumble_mode(void)
 {
     const char rumble_rows_1[UI_RUMBLE_MODE_COUNT][LCD_COLS + 1u] = {
-        [UI_RUMBLE_MODE_OFF] = SCREEN_RUMBLE_1_OFF,
-        [UI_RUMBLE_MODE_SMALL] = SCREEN_RUMBLE_1_SMALL,
-        [UI_RUMBLE_MODE_LARGE] = SCREEN_RUMBLE_1_LARGE,
-        [UI_RUMBLE_MODE_BOTH] = SCREEN_RUMBLE_1_BOTH,
+        [UI_RUMBLE_MODE_OFF] = UI_STRING_RUMBLE_OFF,
+        [UI_RUMBLE_MODE_SMALL] = UI_STRING_RUMBLE_SMALL,
+        [UI_RUMBLE_MODE_LARGE] = UI_STRING_RUMBLE_LARGE,
+        [UI_RUMBLE_MODE_BOTH] = UI_STRING_RUMBLE_BOTH,
     };
 
     ui_fsm_state_t ui_state = {
@@ -284,7 +254,7 @@ void test_ui_view_renders_rumble_screen_for_each_rumble_mode(void)
 
         ui_view_render(&ui_state, &psc_state);
 
-        assert_lcd_screen(SCREEN_RUMBLE_0, rumble_rows_1[mode]);
+        assert_lcd_screen(UI_STRING_RUMBLE_ROW_0, rumble_rows_1[mode]);
     }
 }
 
@@ -328,7 +298,7 @@ void test_ui_view_updates_only_changed_row_when_single_line_changes(void)
     uint16_t delta_writes = mock_lcd_get_write_count() - first_write_count;
     // set lcd cursor (1) + lcd puts(1)
     TEST_ASSERT_EQUAL_UINT16(2u, delta_writes);
-    assert_lcd_screen(SCREEN_RUMBLE_0, SCREEN_RUMBLE_1_SMALL);
+    assert_lcd_screen(UI_STRING_RUMBLE_ROW_0, UI_STRING_RUMBLE_SMALL);
 }
 
 
