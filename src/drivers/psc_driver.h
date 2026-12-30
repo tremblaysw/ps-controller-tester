@@ -11,8 +11,8 @@ typedef enum
     PSC_TYPE_DUALSHOCK1,
     PSC_TYPE_DUALSHOCK2,
     PSC_TYPE_GUITAR_HERO,
-    PSC_TYPE_UNKNOWN
-
+    PSC_TYPE_UNKNOWN,
+    PSC_TYPE_COUNT
 } psc_type_t;
 
 typedef uint16_t psc_button_mask_t;
