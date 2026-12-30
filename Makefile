@@ -133,6 +133,15 @@ $(HOST_DIR)/test_ui_view: \
 	$(HOST_DIR)/src/app/ui_view.o \
 	$(HOST_DIR)/test/mocks/mock_lcd_hd44780_driver.o
 
+$(HOST_DIR)/test_app: \
+	$(HOST_DIR)/src/app/app.o \
+	$(HOST_DIR)/src/app/ui_fsm.o \
+	$(HOST_DIR)/src/app/ui_view.o \
+	$(HOST_DIR)/test/mocks/mock_hal_timer.o \
+	$(HOST_DIR)/test/mocks/mock_btn_driver.o \
+	$(HOST_DIR)/test/mocks/mock_psc_driver.o \
+	$(HOST_DIR)/test/mocks/mock_lcd_hd44780_driver.o
+
 
 # Flashing HW & fuse programming
 flash: $(TARGET_DIR)/$(PROJECT).hex
