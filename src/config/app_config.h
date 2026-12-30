@@ -20,6 +20,6 @@
 #define PSC_PACKET_LENGTH_DIGITAL      5u  // 3 + 2 bytes (ID 0x41)
 #define PSC_PACKET_LENGTH_ANALOG       9u  // 3 + 6 bytes (ID 0x73)
 #define PSC_PACKET_LENGTH_DS2_PRESSURE 21u // 3 + 18 bytes (ID 0x79)
-#define PSC_MAX_PACKET_BYTES           PSC_PKT_LEN_DS2_PRESSURE
+#define PSC_MAX_PACKET_BYTES           PSC_PACKET_LENGTH_DS2_PRESSURE
 
 #endif // APP_CONFIG_H

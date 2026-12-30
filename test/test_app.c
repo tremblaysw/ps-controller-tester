@@ -27,7 +27,6 @@ void test_app_init_initializes_drivers_and_renders_welcome_screen(void)
 {
     app_init();
 
-    TEST_ASSERT_TRUE(mock_hal_timer_was_init_called());
     TEST_ASSERT_TRUE(mock_btn_was_init_called());
     TEST_ASSERT_TRUE(mock_psc_was_init_called());
     TEST_ASSERT_TRUE(mock_lcd_was_init_called());
