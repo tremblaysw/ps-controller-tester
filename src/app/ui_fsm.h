@@ -2,8 +2,8 @@
 #define UI_FSM_H
 
 #include "drv_button.h"
+#include "drv_psc.h"
 #include "port.h"
-#include "psc_driver.h"
 
 
 #define UI_PRESSURE_PAGE_COUNT 3u

@@ -2,7 +2,7 @@
 #include "mock_hal_gpio.h"
 #include "mock_hal_spi.h"
 #include "mock_hal_timer.h"
-#include "psc_driver.h"
+#include "drv_psc.h"
 #include "unity.h"
 #include <string.h>
 

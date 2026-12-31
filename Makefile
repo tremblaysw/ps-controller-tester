@@ -122,8 +122,8 @@ $(HOST_DIR)/test_drv_button: \
 	$(HOST_DIR)/src/drivers/drv_button.o \
 	$(HAL_MOCK_OBJS)
 
-$(HOST_DIR)/test_psc_driver: \
-	$(HOST_DIR)/src/drivers/psc_driver.o \
+$(HOST_DIR)/test_drv_psc: \
+	$(HOST_DIR)/src/drivers/drv_psc.o \
 	$(HAL_MOCK_OBJS)
 
 $(HOST_DIR)/test_ui_fsm: \
@@ -139,7 +139,7 @@ $(HOST_DIR)/test_app: \
 	$(HOST_DIR)/src/app/ui_view.o \
 	$(HOST_DIR)/test/mocks/mock_hal_timer.o \
 	$(HOST_DIR)/test/mocks/mock_drv_button.o \
-	$(HOST_DIR)/test/mocks/mock_psc_driver.o \
+	$(HOST_DIR)/test/mocks/mock_drv_psc.o \
 	$(HOST_DIR)/test/mocks/mock_drv_lcd_hd44780.o
 
 

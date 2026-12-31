@@ -1,5 +1,5 @@
 #include "app_config.h"
-#include "psc_driver.h"
+#include "drv_psc.h"
 #include "ui_fsm.h"
 #include "unity.h"
 

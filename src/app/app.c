@@ -1,10 +1,10 @@
 #include "app.h"
 #include "app_config.h"
 #include "drv_button.h"
-#include "hal_timer.h"
 #include "drv_lcd_hd44780.h"
+#include "drv_psc.h"
+#include "hal_timer.h"
 #include "port.h"
-#include "psc_driver.h"
 #include "ui_fsm.h"
 #include "ui_view.h"
 

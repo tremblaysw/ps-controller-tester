@@ -1,4 +1,4 @@
-#include "psc_driver.h"
+#include "drv_psc.h"
 #include "app_config.h"
 #include "hal_gpio.h"
 #include "hal_spi.h"

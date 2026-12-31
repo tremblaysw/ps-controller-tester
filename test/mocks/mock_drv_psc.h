@@ -1,7 +1,7 @@
 #ifndef MOCK_PSC_DRIVER_H
 #define MOCK_PSC_DRIVER_H
 
-#include "psc_driver.h"
+#include "drv_psc.h"
 
 
 void mock_psc_reset(void);
