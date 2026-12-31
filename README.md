@@ -1,10 +1,10 @@
-# PlayStation 1 & 2 Controller Tester (`ps_controller_tester`)
+# PlayStation 1 & 2 Controller Tester (`ps-controller-tester`)
 
-A standalone, portable PlayStation 1, PlayStation 2, and Guitar Hero controller diagnostic tool built in bare-metal C11 on an **ATmega328P** (no Arduino runtime).
+A standalone, portable PlayStation 1 & 2 controller testing tool built in bare-metal C11 on an **ATmega328P** (no Arduino runtime).
 
 ## Motivation
 
-This project started after picking up a DualShock 2 at a thrift store for a great price—only to get it home and discover none of the face buttons worked. On several DualShock 2 hardware revisions, the pressure-sensitive conductive membrane and foam contact pad degrade over time, leaving the controller looking pristine on the outside while face buttons or triggers fail completely.
+This project started after picking up a DualShock 2 at a thrift store for a great price — only to get it home and discover none of the face buttons worked. On several DualShock 2 hardware revisions, the pressure-sensitive conductive membrane and foam contact pad degrade over time, leaving the controller looking pristine on the outside while face buttons or triggers fail completely.
 
 This pocketable tester lets you plug in a controller on the spot and verify digital inputs, analog sticks, 12-channel DualShock 2 button pressure, and dual rumble motors within seconds.
 
@@ -13,7 +13,7 @@ This pocketable tester lets you plug in a controller on the spot and verify digi
 - **Automatic Controller Discovery & Hot-Plug Support:** Probes, configures, and identifies **PS1 Digital** (`0x41`), **DualShock 1** (`0x73`), **DualShock 2** (`0x79`), and **Guitar Hero** controllers over SPI (Mode 3, LSB-first), automatically resetting on disconnect timeout (`250 ms`).
 - **Multi-Screen 16x2 LCD Diagnostics:**
   - **Info Screen:** Displays detected controller model and navigation prompts.
-  - **Buttons Screen:** Displays live 16-bit active-high button mask (`0x0000`–`0xFFFF`) alongside custom CGRAM PlayStation glyphs (`△` and `□`) and button labels.
+  - **Buttons Screen:** Displays live 16-bit active-high button mask, alongside custom CGRAM PlayStation glyphs (`△` and `□`) and button labels.
   - **Sticks / Whammy Screen:** Displays `LX`/`LY` and `RX`/`RY` hex axes (`0x00`–`0xFF`) for DualShock controllers, or the whammy axis for Guitar Hero controllers.
   - **Analog Pressure Screen (DualShock 2):** Three sub-pages (`SELECT` to cycle) showing all 12 pressure-sensitive channels (`U/D/L/R`, `△/O/X/□`, `L1/R1/L2/R2`).
   - **Rumble Test Screen (DualShock 1 & 2):** Cycles between `OFF`, `SMALL`, `LARGE`, and `BOTH` motors (`SELECT` to toggle).
@@ -36,7 +36,7 @@ The codebase is organized into four strict downward-dependent layers so all driv
 │   drv_psc   │   drv_button   │   drv_lcd   │   drv_sr    │
 ├──────────────────────────────────────────────────────────┤
 │                         src/hal/                         │
-│      hal_gpio     │     hal_spi     │    hal_timer       │
+│  hal_gpio   │   hal_spi   │   hal_timer   │   hal_uart   │
 └──────────────────────────────────────────────────────────┘
 ```
 
@@ -55,15 +55,18 @@ The ATmega328P runs at **8 MHz** (internal RC oscillator, no external crystal re
 
 - **Isolated Rumble Motor Rail (`9 V`):** PlayStation controller Pin 3 (`7.5 V–9 V` motor supply) is fed directly from the `9 V` battery input with bulk decoupling (`100 µF`) so high-current DualShock motor spikes do not sag the regulated `5 V` or `3.3 V` logic rails.
 
+- **In-Circuit Serial Programming (6-Pin AVR ISP):** Exposes `MOSI` (`PB3`), `MISO` (`PB4`), `SCK` (`PB5`), `RESET` (`PC6`), `+5 V`, and `GND` on a standard 2x3 `2.54 mm` header for fuse programming and firmware updates without removing the MCU.
+
+
 
 | ATmega328P Pin | Port / Bit | Subsystem | Signal | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | Pin 14 | `PB0` | 74HC595 Shift Register | `RCLK` (Latch) | Latches 8-bit LCD data bus (`SPI Mode 0`, MSB-first) |
 | Pin 15 | `PB1` | PS1/PS2 Controller | `ACK` | Input with external `3.3 V` pull-up (`1 kΩ`–`4.7 kΩ`) |
 | Pin 16 | `PB2` (`SS`) | PS1/PS2 Controller | `ATT` (Chip Select) | Active-low via `1 kΩ` / `2 kΩ` voltage divider (`5 V → 3.33 V`) |
-| Pin 17 | `PB3` (`MOSI`) | Shared SPI Bus | `MOSI` / `CMD` | Direct to 74HC595 `SER`; `1 kΩ` / `2 kΩ` divider to PS `CMD` |
-| Pin 18 | `PB4` (`MISO`) | PS1/PS2 Controller | `MISO` / `DATA` | Input with external `3.3 V` pull-up (`1 kΩ`–`4.7 kΩ`) |
-| Pin 19 | `PB5` (`SCK`) | Shared SPI Bus | `SCK` / `CLK` | Direct to 74HC595 `SRCLK`; `1 kΩ` / `2 kΩ` divider to PS `CLK` |
+| Pin 17 | `PB3` (`MOSI`) | Shared SPI Bus | `MOSI` / `CMD` / `ISP` | Direct to 74HC595 `SER` & ISP; `1 kΩ` / `2 kΩ` divider to PS `CMD` |
+| Pin 18 | `PB4` (`MISO`) | Shared SPI Bus | `MISO` / `DATA` / `ISP` | Direct to ISP; external `3.3 V` pull-up (`1 kΩ`–`4.7 kΩ`) to PS `DATA` |
+| Pin 19 | `PB5` (`SCK`) | Shared SPI Bus | `SCK` / `CLK` / `ISP` | Direct to 74HC595 `SRCLK` & ISP; `1 kΩ` / `2 kΩ` divider to PS `CLK` |
 | Pin 4 | `PD2` | UI Navigation | `BTN_UP` | Active-low input with internal pull-up |
 | Pin 5 | `PD3` | UI Navigation | `BTN_SEL` | Active-low input with internal pull-up |
 | Pin 6 | `PD4` | UI Navigation | `BTN_DN` | Active-low input with internal pull-up |
@@ -75,7 +78,7 @@ The ATmega328P runs at **8 MHz** (internal RC oscillator, no external crystal re
 ### Prerequisites
 
 - **Target Toolchain:** `avr-gcc`, `avr-libc`, `binutils-avr`, `avrdude`
-- **Host Test Toolchain:** `gcc`, `make` (optional: `bear`, `clangd`, `clang-format`, `clang-tidy`)
+- **Host Test Toolchain:** `gcc`, `make`
 
 ### Host Unit & Integration Tests
 
