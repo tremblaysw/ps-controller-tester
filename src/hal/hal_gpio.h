@@ -6,9 +6,9 @@
 
 typedef enum
 {
-    HAL_PIN_BTN_DN,
-    HAL_PIN_BTN_SEL,
-    HAL_PIN_BTN_UP,
+    HAL_PIN_BUTTON_DOWN,
+    HAL_PIN_BUTTON_SELECT,
+    HAL_PIN_BUTTON_UP,
     HAL_PIN_LCD_EN,
     HAL_PIN_LCD_RS,
     HAL_PIN_PSC_ACK,

@@ -118,8 +118,8 @@ $(HOST_DIR)/test_lcd_hd44780_driver: \
 	$(HOST_DIR)/src/drivers/sr_74hc595_driver.o \
 	$(HAL_MOCK_OBJS)
 
-$(HOST_DIR)/test_btn_driver: \
-	$(HOST_DIR)/src/drivers/btn_driver.o \
+$(HOST_DIR)/test_drv_button: \
+	$(HOST_DIR)/src/drivers/drv_button.o \
 	$(HAL_MOCK_OBJS)
 
 $(HOST_DIR)/test_psc_driver: \
@@ -138,7 +138,7 @@ $(HOST_DIR)/test_app: \
 	$(HOST_DIR)/src/app/ui_fsm.o \
 	$(HOST_DIR)/src/app/ui_view.o \
 	$(HOST_DIR)/test/mocks/mock_hal_timer.o \
-	$(HOST_DIR)/test/mocks/mock_btn_driver.o \
+	$(HOST_DIR)/test/mocks/mock_drv_button.o \
 	$(HOST_DIR)/test/mocks/mock_psc_driver.o \
 	$(HOST_DIR)/test/mocks/mock_lcd_hd44780_driver.o
 

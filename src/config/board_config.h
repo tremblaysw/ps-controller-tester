@@ -39,11 +39,11 @@
 #define UART_RX_PIN PD0
 #define UART_TX_PIN PD1
 
-#define BTN_PORT PORTD
-#define BTN_PIN PIND
-#define BTN_DDR DDRD
-#define BTN_UP_PIN PD2
-#define BTN_SEL_PIN PD3
-#define BTN_DN_PIN PD4
+#define BUTTON_PORT PORTD
+#define BUTTON_PIN PIND
+#define BUTTON_DDR DDRD
+#define BUTTON_UP_PIN PD2
+#define BUTTON_SEL_PIN PD3
+#define BUTTON_DN_PIN PD4
 
 #endif //BOARD_CONFIG_H

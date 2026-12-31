@@ -159,11 +159,11 @@ void test_psc_driver_update_marks_disconnected_when_controller_unplugged_mid_ses
 
 void test_psc_driver_discovers_ps1_digital_and_parses_active_low_buttons(void)
 {
-    uint16_t btn_mask = 0xFFFFu & ~(PSC_BTN_MASK_START | PSC_BTN_MASK_CROSS);
+    uint16_t button_mask = 0xFFFFu & ~(PSC_BUTTON_MASK_START | PSC_BUTTON_MASK_CROSS);
     uint8_t rx_data[] = {
         0xFFu, PSX_ID, HEADER_END,
-        (uint8_t)(0xFFu & btn_mask),
-        (uint8_t)(0xFFu & (btn_mask >> 8u))
+        (uint8_t)(0xFFu & button_mask),
+        (uint8_t)(0xFFu & (button_mask >> 8u))
     };
 
     mock_hal_gpio_set_pin(HAL_PIN_PSC_ACK, HAL_GPIO_LOW);
@@ -176,20 +176,20 @@ void test_psc_driver_discovers_ps1_digital_and_parses_active_low_buttons(void)
     psc_state_t expected_state = make_clean_psc_state();
     expected_state.is_connected = true;
     expected_state.type = PSC_TYPE_DIGITAL;
-    expected_state.buttons = (uint16_t)~btn_mask;
+    expected_state.buttons = (uint16_t)~button_mask;
 
     assert_psc_state(expected_state, state);
 
-    btn_mask = 0xFFFFu & ~(PSC_BTN_MASK_L3 | PSC_BTN_MASK_UP | PSC_BTN_MASK_TRIANGLE);
-    rx_data[3u] = (uint8_t)(0xFFu & btn_mask);
-    rx_data[4u] = (uint8_t)(0xFFu & (btn_mask >> 8u));
+    button_mask = 0xFFFFu & ~(PSC_BUTTON_MASK_L3 | PSC_BUTTON_MASK_UP | PSC_BUTTON_MASK_TRIANGLE);
+    rx_data[3u] = (uint8_t)(0xFFu & button_mask);
+    rx_data[4u] = (uint8_t)(0xFFu & (button_mask >> 8u));
 
     mock_hal_spi_reset();
     mock_hal_spi_set_rx_data(rx_data, PSC_PACKET_LENGTH_DIGITAL);
 
     psc_update();
     state = psc_get_state();
-    expected_state.buttons = (uint16_t)~btn_mask;
+    expected_state.buttons = (uint16_t)~button_mask;
 
     assert_psc_state(expected_state, state);
     TEST_ASSERT_EQUAL_UINT8(POLL_CMD, mock_hal_spi_get_tx_byte(1u));
@@ -313,11 +313,11 @@ void test_psc_driver_discovers_dualshock2_and_parses_analog_pressure_bytes(void)
 void test_psc_driver_identifies_guitar_hero_controller_from_signature(void)
 {
     uint8_t lx = 0x7Fu, ly = 0x7Fu, rx = 0x3Fu, ry = 0x7Fu;
-    uint16_t btn_mask = 0xFFFFu & ~(PSC_BTN_MASK_LEFT);
+    uint16_t button_mask = 0xFFFFu & ~(PSC_BUTTON_MASK_LEFT);
     uint8_t rx_data[] = {
         0xFFu, DS1_ID, HEADER_END,
-        (uint8_t)(0xFFu & btn_mask),
-        (uint8_t)(0xFFu & (btn_mask >> 8u)),
+        (uint8_t)(0xFFu & button_mask),
+        (uint8_t)(0xFFu & (button_mask >> 8u)),
         rx, ry, lx, ly
     };
 
@@ -327,7 +327,7 @@ void test_psc_driver_identifies_guitar_hero_controller_from_signature(void)
     psc_state_t expected_state = {
         .is_connected = true,
         .type = PSC_TYPE_GUITAR_HERO,
-        .buttons = (uint16_t)~btn_mask,
+        .buttons = (uint16_t)~button_mask,
         .lx = lx,
         .ly = ly,
         .rx = rx,

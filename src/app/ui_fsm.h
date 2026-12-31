@@ -1,7 +1,7 @@
 #ifndef UI_FSM_H
 #define UI_FSM_H
 
-#include "btn_driver.h"
+#include "drv_button.h"
 #include "port.h"
 #include "psc_driver.h"
 

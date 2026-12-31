@@ -29,7 +29,7 @@
 #define PSC_TX_CONFIG_ENTER         0x01u
 #define PSC_TX_CONFIG_EXIT          0x00u
 #define PSC_TX_ANALOG_ENABLE        0x01u
-#define PSC_TX_ANALOG_LOCK_BTN      0x03u
+#define PSC_TX_ANALOG_LOCK_BUTTON   0x03u
 #define PSC_TX_RUMBLE_SMALL         0x00u
 #define PSC_TX_RUMBLE_LARGE         0x01u
 #define PSC_TX_PRESSURE_ALL_CH      0xFFu
@@ -48,8 +48,8 @@
 // rx packet indices
 #define PSC_RX_INDEX_ID             1u
 #define PSC_RX_INDEX_HEADER         2u
-#define PSC_RX_INDEX_BTN_LOW        3u
-#define PSC_RX_INDEX_BTN_HIGH       4u
+#define PSC_RX_INDEX_BUTTON_LOW     3u
+#define PSC_RX_INDEX_BUTTON_HIGH    4u
 #define PSC_RX_INDEX_RX             5u
 #define PSC_RX_INDEX_RY             6u
 #define PSC_RX_INDEX_LX             7u
@@ -152,9 +152,9 @@ static bool psc_exchange_packet(uint8_t *data, uint8_t length)
 
 static void psc_parse_active_low_buttons(const uint8_t *data)
 {
-    uint8_t btns_high = data[PSC_RX_INDEX_BTN_HIGH];
-    uint8_t btns_low = data[PSC_RX_INDEX_BTN_LOW];
-    psc_state.buttons = ~(((uint16_t)btns_high << 8u) | btns_low);
+    uint8_t buttons_high = data[PSC_RX_INDEX_BUTTON_HIGH];
+    uint8_t buttons_low = data[PSC_RX_INDEX_BUTTON_LOW];
+    psc_state.buttons = ~(((uint16_t)buttons_high << 8u) | buttons_low);
 }
 
 static void psc_parse_analog_sticks(const uint8_t *data)
@@ -200,8 +200,7 @@ static void psc_parse_response(const uint8_t *data, uint8_t length)
         psc_parse_active_low_buttons(data);
         psc_parse_analog_sticks(data);
 
-        if ((psc_state.buttons & PSC_BTN_MASK_LEFT) && psc_state.ry == PSC_GH_AXIS_REST
-            && psc_state.lx == PSC_GH_AXIS_REST && psc_state.ly == PSC_GH_AXIS_REST)
+        if ((psc_state.buttons & PSC_BUTTON_MASK_LEFT) && psc_state.ry == PSC_GH_AXIS_REST && psc_state.lx == PSC_GH_AXIS_REST && psc_state.ly == PSC_GH_AXIS_REST)
         {
             psc_state.type = PSC_TYPE_GUITAR_HERO;
         }
@@ -288,7 +287,7 @@ void psc_update(void)
         packet[PSC_TX_INDEX_ADDR] = PSC_ADDRESS_CONTROLLER;
         packet[PSC_TX_INDEX_CMD] = PSC_CMD_SET_ANALOG;
         packet[PSC_TX_INDEX_CMD_ARG0] = PSC_TX_ANALOG_ENABLE;
-        packet[PSC_TX_INDEX_CMD_ARG1] = PSC_TX_ANALOG_LOCK_BTN;
+        packet[PSC_TX_INDEX_CMD_ARG1] = PSC_TX_ANALOG_LOCK_BUTTON;
         packet_length = PSC_PACKET_LENGTH_ANALOG;
 
         if (psc_exchange_packet(packet, packet_length))

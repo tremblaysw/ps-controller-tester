@@ -43,7 +43,7 @@ static void set_next_rows(const char row_0[LCD_COLS + 1u], const char row_1[LCD_
 
 static const char *get_first_pressed_button_label(uint16_t buttons)
 {
-    static const char *const btn_labels[16u] = {
+    static const char *const button_labels[16u] = {
         [0u] = UI_STRING_BUTTONS_SELECT,    // 1u << 0u
         [1u] = UI_STRING_BUTTONS_L3,        // 1u << 1u
         [2u] = UI_STRING_BUTTONS_R3,        // 1u << 2u
@@ -66,7 +66,7 @@ static const char *get_first_pressed_button_label(uint16_t buttons)
     {
         if ((buttons & (uint16_t)(1u << bit)) != 0u)
         {
-            return btn_labels[bit];
+            return button_labels[bit];
         }
     }
 
