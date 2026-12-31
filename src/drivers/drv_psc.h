@@ -1,5 +1,5 @@
-#ifndef PSC_DRIVER_H
-#define PSC_DRIVER_H
+#ifndef DRV_PSC_H
+#define DRV_PSC_H
 
 #include "port.h"
 
@@ -65,4 +65,4 @@ void psc_update(void);
 void psc_set_rumble(uint8_t small_motor, uint8_t large_motor);
 const psc_state_t *psc_get_state(void);
 
-#endif // PSC_DRIVER_H
+#endif // DRV_PSC_H
