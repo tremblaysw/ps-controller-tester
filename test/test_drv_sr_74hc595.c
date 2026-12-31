@@ -5,6 +5,8 @@
 #include "unity.h"
 
 
+#define TEST_BYTE 0xA5u
+
 void setUp(void)
 {
     mock_hal_gpio_reset();
@@ -15,9 +17,7 @@ void tearDown(void)
 {
 }
 
-#define TEST_BYTE 0xA5u
-
-void test_sr_74hc595_driver_init_shifts_0x00_and_sets_rclk_pin_low(void)
+void test_sr_init_shifts_0x00_and_sets_rclk_pin_low(void)
 {
     sr_init();
 
@@ -26,7 +26,7 @@ void test_sr_74hc595_driver_init_shifts_0x00_and_sets_rclk_pin_low(void)
     TEST_ASSERT_EQUAL_INT(HAL_GPIO_LOW, hal_gpio_read(HAL_PIN_SR_RCLK));
 }
 
-void test_sr_74hc595_driver_write_configures_spi_msb_first_and_mode_0(void)
+void test_sr_write_configures_spi_msb_first_and_mode_0(void)
 {
     sr_init();
     sr_write(TEST_BYTE);
@@ -37,7 +37,7 @@ void test_sr_74hc595_driver_write_configures_spi_msb_first_and_mode_0(void)
     TEST_ASSERT_EQUAL_INT(HAL_SPI_MODE_0, actual_config.mode);
 }
 
-void test_sr_74hc595_driver_write_sends_byte_and_pulses_rclk_high_then_low(void)
+void test_sr_write_sends_byte_and_pulses_rclk_high_then_low(void)
 {
     sr_init();
     mock_hal_gpio_reset();
@@ -65,9 +65,9 @@ int main(void)
 {
     UNITY_BEGIN();
 
-    RUN_TEST(test_sr_74hc595_driver_init_shifts_0x00_and_sets_rclk_pin_low);
-    RUN_TEST(test_sr_74hc595_driver_write_configures_spi_msb_first_and_mode_0);
-    RUN_TEST(test_sr_74hc595_driver_write_sends_byte_and_pulses_rclk_high_then_low);
+    RUN_TEST(test_sr_init_shifts_0x00_and_sets_rclk_pin_low);
+    RUN_TEST(test_sr_write_configures_spi_msb_first_and_mode_0);
+    RUN_TEST(test_sr_write_sends_byte_and_pulses_rclk_high_then_low);
 
     return UNITY_END();
 }
