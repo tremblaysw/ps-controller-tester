@@ -26,17 +26,17 @@ The codebase is organized into four strict downward-dependent layers so all driv
 
 ```text
 ┌──────────────────────────────────────────────────────────┐
-│                     src/main.c                           │
+│                        src/main.c                        │
 │           (MCU HAL Bring-Up & Main Superloop)            │
 ├──────────────────────────────────────────────────────────┤
-│                     src/app/                             │
+│                         src/app/                         │
 │   app (Scheduler) --> ui_fsm (State) --> ui_view (LCD)   │
 ├──────────────────────────────────────────────────────────┤
-│                   src/drivers/                           │
-│   drv_psc  │  drv_button  │  drv_lcd_hd44780  │  drv_sr  │
+│                       src/drivers/                       │
+│   drv_psc   │   drv_button   │   drv_lcd   │   drv_sr    │
 ├──────────────────────────────────────────────────────────┤
-│                     src/hal/                             │
-│         hal_gpio     │     hal_spi     │    hal_timer    │
+│                         src/hal/                         │
+│      hal_gpio     │     hal_spi     │    hal_timer       │
 └──────────────────────────────────────────────────────────┘
 ```
 
