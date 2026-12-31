@@ -1,7 +1,7 @@
 #ifndef UI_VIEW_H
 #define UI_VIEW_H
 
-#include "psc_driver.h"
+#include "drv_psc.h"
 #include "ui_fsm.h"
 
 

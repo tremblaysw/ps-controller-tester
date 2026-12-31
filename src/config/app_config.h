@@ -2,11 +2,11 @@
 #define APP_CONFIG_H
 
 // task scheduling intervals
-#define BTN_POLL_INTERVAL_MS           10u
+#define BUTTON_POLL_INTERVAL_MS        10u
 #define PSC_POLL_INTERVAL_MS           16u
 #define LCD_REFRESH_INTERVAL_MS        50u
 
-#define BTN_DEBOUNCE_SAMPLES           3u
+#define BUTTON_DEBOUNCE_SAMPLES        3u
 
 // ui & fsm timeouts
 #define WELCOME_SCREEN_DURATION_MS     2000u

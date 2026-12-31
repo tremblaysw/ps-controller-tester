@@ -1,8 +1,8 @@
-#include "lcd_hd44780_driver.h"
+#include "drv_lcd_hd44780.h"
 #include "app_config.h"
+#include "drv_sr_74hc595.h"
 #include "hal_gpio.h"
 #include "hal_timer.h"
-#include "sr_74hc595_driver.h"
 
 
 #define POWER_UP_DELAY_US   40000u

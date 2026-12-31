@@ -1,4 +1,4 @@
-#include "mock_lcd_hd44780_driver.h"
+#include "mock_drv_lcd_hd44780.h"
 #include "app_config.h"
 #include <string.h>
 

@@ -1,4 +1,4 @@
-#include "mock_psc_driver.h"
+#include "mock_drv_psc.h"
 
 
 static psc_state_t psc_state;

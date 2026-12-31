@@ -1,5 +1,5 @@
 #include "app_config.h"
-#include "mock_lcd_hd44780_driver.h"
+#include "mock_drv_lcd_hd44780.h"
 #include "ui_view_assets.h"
 #include "ui_view.h"
 #include "unity.h"
@@ -100,20 +100,20 @@ void test_ui_view_renders_buttons_screen_with_hex_mask_and_button_name(void)
     {
         uint16_t mask;
         const char *expected_row_1;
-    } btn_test_case_t;
+    } button_test_case_t;
 
-    static const btn_test_case_t test_cases[] = {
+    static const button_test_case_t test_cases[] = {
         { 0x0000u, UI_STRING_BUTTONS_NONE },
-        { PSC_BTN_MASK_TRIANGLE, "\x01 TRIANGLE      " },
-        { PSC_BTN_MASK_CIRCLE, "O CIRCLE        " },
-        { PSC_BTN_MASK_CROSS, "X CROSS         " },
-        { PSC_BTN_MASK_SQUARE, "\x02 SQUARE        " },
-        { PSC_BTN_MASK_START, "START           " },
-        { PSC_BTN_MASK_SELECT, "SELECT          " },
-        { PSC_BTN_MASK_L1, "L1              " },
-        { PSC_BTN_MASK_R1, "R1              " },
-        { PSC_BTN_MASK_UP, "UP              " },
-        { PSC_BTN_MASK_UP | PSC_BTN_MASK_CIRCLE, "UP              " },
+        { PSC_BUTTON_MASK_TRIANGLE, "\x01 TRIANGLE      " },
+        { PSC_BUTTON_MASK_CIRCLE, "O CIRCLE        " },
+        { PSC_BUTTON_MASK_CROSS, "X CROSS         " },
+        { PSC_BUTTON_MASK_SQUARE, "\x02 SQUARE        " },
+        { PSC_BUTTON_MASK_START, "START           " },
+        { PSC_BUTTON_MASK_SELECT, "SELECT          " },
+        { PSC_BUTTON_MASK_L1, "L1              " },
+        { PSC_BUTTON_MASK_R1, "R1              " },
+        { PSC_BUTTON_MASK_UP, "UP              " },
+        { PSC_BUTTON_MASK_UP | PSC_BUTTON_MASK_CIRCLE, "UP              " },
     };
 
     ui_fsm_state_t ui_state = {

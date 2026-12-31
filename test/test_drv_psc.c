@@ -1,8 +1,8 @@
 #include "app_config.h"
+#include "drv_psc.h"
 #include "mock_hal_gpio.h"
 #include "mock_hal_spi.h"
 #include "mock_hal_timer.h"
-#include "psc_driver.h"
 #include "unity.h"
 #include <string.h>
 
@@ -82,7 +82,7 @@ static void complete_dualshock_discovery(const uint8_t *final_poll_rx, uint8_t f
     psc_update();
 }
 
-void test_psc_driver_init_sets_att_high_resets_state_to_disconnected(void)
+void test_psc_init_sets_att_high_resets_state_to_disconnected(void)
 {
     psc_init();
 
@@ -91,7 +91,7 @@ void test_psc_driver_init_sets_att_high_resets_state_to_disconnected(void)
     assert_psc_state_clean(psc_get_state());
 }
 
-void test_psc_driver_update_configures_spi_lsb_first_mode_3_and_prescaler_64(void)
+void test_psc_update_configures_spi_lsb_first_mode_3_and_prescaler_64(void)
 {
     psc_update();
 
@@ -101,7 +101,7 @@ void test_psc_driver_update_configures_spi_lsb_first_mode_3_and_prescaler_64(voi
     TEST_ASSERT_EQUAL_INT(HAL_SPI_MODE_3, actual_config.mode);
 }
 
-void test_psc_driver_update_sets_att_low_during_transfer_and_high_after(void)
+void test_psc_update_sets_att_low_during_transfer_and_high_after(void)
 {
     uint8_t rx_data[] = { 0xFFu, PSX_ID, HEADER_END, 0xFFu, 0xFFu };
     mock_hal_gpio_set_pin(HAL_PIN_PSC_ACK, HAL_GPIO_LOW);
@@ -125,7 +125,7 @@ void test_psc_driver_update_sets_att_low_during_transfer_and_high_after(void)
     TEST_ASSERT_EQUAL_UINT8(PSC_PACKET_LENGTH_DIGITAL, mock_hal_spi_get_tx_count());
 }
 
-void test_psc_driver_update_aborts_cleanly_when_ack_times_out(void)
+void test_psc_update_aborts_cleanly_when_ack_times_out(void)
 {
     psc_update();
     TEST_ASSERT_EQUAL_UINT8(HAL_GPIO_HIGH, hal_gpio_read(HAL_PIN_PSC_ATT));
@@ -136,7 +136,7 @@ void test_psc_driver_update_aborts_cleanly_when_ack_times_out(void)
     TEST_ASSERT_GREATER_OR_EQUAL(ACK_TIMEOUT_US, mock_hal_timer_get_total_delay_us());
 }
 
-void test_psc_driver_update_marks_disconnected_when_controller_unplugged_mid_session(void)
+void test_psc_update_marks_disconnected_when_controller_unplugged_mid_session(void)
 {
     uint8_t rx_data[] = { 0xFFu, PSX_ID, HEADER_END, 0xFFu, 0xFFu };
     mock_hal_gpio_set_pin(HAL_PIN_PSC_ACK, HAL_GPIO_LOW);
@@ -157,13 +157,13 @@ void test_psc_driver_update_marks_disconnected_when_controller_unplugged_mid_ses
     assert_psc_state_clean(state);
 }
 
-void test_psc_driver_discovers_ps1_digital_and_parses_active_low_buttons(void)
+void test_psc_discovers_ps1_digital_and_parses_active_low_buttons(void)
 {
-    uint16_t btn_mask = 0xFFFFu & ~(PSC_BTN_MASK_START | PSC_BTN_MASK_CROSS);
+    uint16_t button_mask = 0xFFFFu & ~(PSC_BUTTON_MASK_START | PSC_BUTTON_MASK_CROSS);
     uint8_t rx_data[] = {
         0xFFu, PSX_ID, HEADER_END,
-        (uint8_t)(0xFFu & btn_mask),
-        (uint8_t)(0xFFu & (btn_mask >> 8u))
+        (uint8_t)(0xFFu & button_mask),
+        (uint8_t)(0xFFu & (button_mask >> 8u))
     };
 
     mock_hal_gpio_set_pin(HAL_PIN_PSC_ACK, HAL_GPIO_LOW);
@@ -176,26 +176,26 @@ void test_psc_driver_discovers_ps1_digital_and_parses_active_low_buttons(void)
     psc_state_t expected_state = make_clean_psc_state();
     expected_state.is_connected = true;
     expected_state.type = PSC_TYPE_DIGITAL;
-    expected_state.buttons = (uint16_t)~btn_mask;
+    expected_state.buttons = (uint16_t)~button_mask;
 
     assert_psc_state(expected_state, state);
 
-    btn_mask = 0xFFFFu & ~(PSC_BTN_MASK_L3 | PSC_BTN_MASK_UP | PSC_BTN_MASK_TRIANGLE);
-    rx_data[3u] = (uint8_t)(0xFFu & btn_mask);
-    rx_data[4u] = (uint8_t)(0xFFu & (btn_mask >> 8u));
+    button_mask = 0xFFFFu & ~(PSC_BUTTON_MASK_L3 | PSC_BUTTON_MASK_UP | PSC_BUTTON_MASK_TRIANGLE);
+    rx_data[3u] = (uint8_t)(0xFFu & button_mask);
+    rx_data[4u] = (uint8_t)(0xFFu & (button_mask >> 8u));
 
     mock_hal_spi_reset();
     mock_hal_spi_set_rx_data(rx_data, PSC_PACKET_LENGTH_DIGITAL);
 
     psc_update();
     state = psc_get_state();
-    expected_state.buttons = (uint16_t)~btn_mask;
+    expected_state.buttons = (uint16_t)~button_mask;
 
     assert_psc_state(expected_state, state);
     TEST_ASSERT_EQUAL_UINT8(POLL_CMD, mock_hal_spi_get_tx_byte(1u));
 }
 
-void test_psc_driver_steps_through_dualshock_config_sequence(void)
+void test_psc_steps_through_dualshock_config_sequence(void)
 {
     uint8_t initial_poll_rx[] = { 0xFFu, PSX_ID, HEADER_END, 0xFFu, 0xFFu };
     uint8_t config_mode_rx[] = { 0xFFu, DS_CONFIG_ID, HEADER_END, 0x00u, 0x00u, 0x00u, 0x00u, 0x00u, 0x00u };
@@ -255,7 +255,7 @@ void test_psc_driver_steps_through_dualshock_config_sequence(void)
     TEST_ASSERT_EQUAL_HEX8(POLL_CMD, mock_hal_spi_get_tx_byte(1u));
 }
 
-void test_psc_driver_discovers_dualshock1_and_parses_analog_sticks(void)
+void test_psc_discovers_dualshock1_and_parses_analog_sticks(void)
 {
     uint8_t lx = 0x55u, ly = 0xCCu, rx = 0x74u, ry = 0x3Bu;
     uint8_t rx_data[] = {
@@ -280,7 +280,7 @@ void test_psc_driver_discovers_dualshock1_and_parses_analog_sticks(void)
     assert_psc_state(expected_state, state);
 }
 
-void test_psc_driver_discovers_dualshock2_and_parses_analog_pressure_bytes(void)
+void test_psc_discovers_dualshock2_and_parses_analog_pressure_bytes(void)
 {
     uint8_t pressures[] = {
         0x11u, 0x22u, 0x33u, 0x44u, 0x55u, 0x66u,
@@ -310,14 +310,14 @@ void test_psc_driver_discovers_dualshock2_and_parses_analog_pressure_bytes(void)
     assert_psc_state(expected_state, state);
 }
 
-void test_psc_driver_identifies_guitar_hero_controller_from_signature(void)
+void test_psc_identifies_guitar_hero_controller_from_signature(void)
 {
     uint8_t lx = 0x7Fu, ly = 0x7Fu, rx = 0x3Fu, ry = 0x7Fu;
-    uint16_t btn_mask = 0xFFFFu & ~(PSC_BTN_MASK_LEFT);
+    uint16_t button_mask = 0xFFFFu & ~(PSC_BUTTON_MASK_LEFT);
     uint8_t rx_data[] = {
         0xFFu, DS1_ID, HEADER_END,
-        (uint8_t)(0xFFu & btn_mask),
-        (uint8_t)(0xFFu & (btn_mask >> 8u)),
+        (uint8_t)(0xFFu & button_mask),
+        (uint8_t)(0xFFu & (button_mask >> 8u)),
         rx, ry, lx, ly
     };
 
@@ -327,7 +327,7 @@ void test_psc_driver_identifies_guitar_hero_controller_from_signature(void)
     psc_state_t expected_state = {
         .is_connected = true,
         .type = PSC_TYPE_GUITAR_HERO,
-        .buttons = (uint16_t)~btn_mask,
+        .buttons = (uint16_t)~button_mask,
         .lx = lx,
         .ly = ly,
         .rx = rx,
@@ -338,7 +338,7 @@ void test_psc_driver_identifies_guitar_hero_controller_from_signature(void)
     assert_psc_state(expected_state, state);
 }
 
-void test_psc_driver_sets_unknown_type_for_unrecognized_device_id(void)
+void test_psc_sets_unknown_type_for_unrecognized_device_id(void)
 {
     uint8_t rx_data[] = { 0xFFu, 0x12u, HEADER_END, 0xFFu, 0xFFu };
 
@@ -356,7 +356,7 @@ void test_psc_driver_sets_unknown_type_for_unrecognized_device_id(void)
     assert_psc_state(expected_state, state);
 }
 
-void test_psc_driver_set_rumble_sends_motor_values_in_poll_command(void)
+void test_psc_set_rumble_sends_motor_values_in_poll_command(void)
 {
     uint8_t ds1_poll_rx[] = { 0xFFu, DS1_ID, HEADER_END, 0xFFu, 0xFFu, STICK_CENTER, STICK_CENTER, STICK_CENTER, STICK_CENTER };
     uint8_t small_motor = 0x01u, large_motor = 0xC0u;
@@ -378,18 +378,18 @@ int main(void)
 {
     UNITY_BEGIN();
 
-    RUN_TEST(test_psc_driver_init_sets_att_high_resets_state_to_disconnected);
-    RUN_TEST(test_psc_driver_update_configures_spi_lsb_first_mode_3_and_prescaler_64);
-    RUN_TEST(test_psc_driver_update_sets_att_low_during_transfer_and_high_after);
-    RUN_TEST(test_psc_driver_update_aborts_cleanly_when_ack_times_out);
-    RUN_TEST(test_psc_driver_update_marks_disconnected_when_controller_unplugged_mid_session);
-    RUN_TEST(test_psc_driver_discovers_ps1_digital_and_parses_active_low_buttons);
-    RUN_TEST(test_psc_driver_steps_through_dualshock_config_sequence);
-    RUN_TEST(test_psc_driver_discovers_dualshock1_and_parses_analog_sticks);
-    RUN_TEST(test_psc_driver_discovers_dualshock2_and_parses_analog_pressure_bytes);
-    RUN_TEST(test_psc_driver_identifies_guitar_hero_controller_from_signature);
-    RUN_TEST(test_psc_driver_sets_unknown_type_for_unrecognized_device_id);
-    RUN_TEST(test_psc_driver_set_rumble_sends_motor_values_in_poll_command);
+    RUN_TEST(test_psc_init_sets_att_high_resets_state_to_disconnected);
+    RUN_TEST(test_psc_update_configures_spi_lsb_first_mode_3_and_prescaler_64);
+    RUN_TEST(test_psc_update_sets_att_low_during_transfer_and_high_after);
+    RUN_TEST(test_psc_update_aborts_cleanly_when_ack_times_out);
+    RUN_TEST(test_psc_update_marks_disconnected_when_controller_unplugged_mid_session);
+    RUN_TEST(test_psc_discovers_ps1_digital_and_parses_active_low_buttons);
+    RUN_TEST(test_psc_steps_through_dualshock_config_sequence);
+    RUN_TEST(test_psc_discovers_dualshock1_and_parses_analog_sticks);
+    RUN_TEST(test_psc_discovers_dualshock2_and_parses_analog_pressure_bytes);
+    RUN_TEST(test_psc_identifies_guitar_hero_controller_from_signature);
+    RUN_TEST(test_psc_sets_unknown_type_for_unrecognized_device_id);
+    RUN_TEST(test_psc_set_rumble_sends_motor_values_in_poll_command);
 
     return UNITY_END();
 }

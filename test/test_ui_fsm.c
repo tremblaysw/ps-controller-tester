@@ -1,5 +1,5 @@
 #include "app_config.h"
-#include "psc_driver.h"
+#include "drv_psc.h"
 #include "ui_fsm.h"
 #include "unity.h"
 
@@ -357,7 +357,7 @@ void test_ui_fsm_preserves_active_screen_during_ongoing_polling(void)
 
     navigate_to_screen(UI_SCREEN_BUTTONS);
 
-    psc.buttons = PSC_BTN_MASK_CROSS;
+    psc.buttons = PSC_BUTTON_MASK_CROSS;
     ui_fsm_handle_psc_state(&psc);
 
     const ui_fsm_state_t *state = ui_fsm_get_state();

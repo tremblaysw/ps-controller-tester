@@ -1,5 +1,5 @@
-#ifndef LCD_HD44780_DRIVER_H
-#define LCD_HD44780_DRIVER_H
+#ifndef DRV_LCD_HD44780_H
+#define DRV_LCD_HD44780_H
 
 #include "port.h"
 
@@ -14,4 +14,4 @@ void lcd_putc(char c);
 void lcd_puts(const char *str);
 void lcd_create_char(uint8_t location, const uint8_t charmap[LCD_CUSTOM_CHAR_ROWS]);
 
-#endif // LCD_HD44780_DRIVER_H
+#endif // DRV_LCD_HD44780_H

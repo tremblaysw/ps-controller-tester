@@ -1,22 +1,22 @@
 #include "app.h"
 #include "app_config.h"
-#include "btn_driver.h"
+#include "drv_button.h"
+#include "drv_lcd_hd44780.h"
+#include "drv_psc.h"
 #include "hal_timer.h"
-#include "lcd_hd44780_driver.h"
 #include "port.h"
-#include "psc_driver.h"
 #include "ui_fsm.h"
 #include "ui_view.h"
 
 
 static uint32_t last_tick_ms;
-static uint32_t last_btn_poll_ms;
+static uint32_t last_button_poll_ms;
 static uint32_t last_psc_poll_ms;
 static uint32_t last_lcd_refresh_ms;
 
 void app_init(void)
 {
-    btn_driver_init();
+    button_init();
     psc_init();
     lcd_init();
     ui_fsm_init();
@@ -25,7 +25,7 @@ void app_init(void)
     ui_view_render(ui_fsm_get_state(), psc_get_state());
 
     last_tick_ms = hal_timer_get_ms();
-    last_btn_poll_ms = last_tick_ms;
+    last_button_poll_ms = last_tick_ms;
     last_psc_poll_ms = last_tick_ms;
     last_lcd_refresh_ms = last_tick_ms;
 }
@@ -38,23 +38,23 @@ void app_update(void)
 
     ui_fsm_handle_tick(delta_time_ms);
 
-    if ((now_ms - last_btn_poll_ms) >= BTN_POLL_INTERVAL_MS)
+    if ((now_ms - last_button_poll_ms) >= BUTTON_POLL_INTERVAL_MS)
     {
-        last_btn_poll_ms = now_ms;
-        btn_driver_update();
+        last_button_poll_ms = now_ms;
+        button_update();
 
-        btn_event_t btn_event;
-        while ((btn_event = btn_driver_get_event()) != BTN_EVENT_NONE)
+        button_event_t button_event;
+        while ((button_event = button_get_event()) != BUTTON_EVENT_NONE)
         {
-            switch (btn_event)
+            switch (button_event)
             {
-            case BTN_EVENT_UP_PRESSED:
+            case BUTTON_EVENT_UP_PRESSED:
                 ui_fsm_handle_input(UI_INPUT_UP);
                 break;
-            case BTN_EVENT_SEL_PRESSED:
+            case BUTTON_EVENT_SELECT_PRESSED:
                 ui_fsm_handle_input(UI_INPUT_SELECT);
                 break;
-            case BTN_EVENT_DN_PRESSED:
+            case BUTTON_EVENT_DOWN_PRESSED:
                 ui_fsm_handle_input(UI_INPUT_DOWN);
                 break;
             default:
