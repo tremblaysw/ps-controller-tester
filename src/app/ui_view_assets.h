@@ -1,7 +1,7 @@
 #ifndef UI_VIEW_ASSETS_H
 #define UI_VIEW_ASSETS_H
 
-#include "lcd_hd44780_driver.h"
+#include "drv_lcd_hd44780.h"
 
 
 static const uint8_t ui_char_triangle[LCD_CUSTOM_CHAR_ROWS] = {

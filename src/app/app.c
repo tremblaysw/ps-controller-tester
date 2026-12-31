@@ -2,7 +2,7 @@
 #include "app_config.h"
 #include "drv_button.h"
 #include "hal_timer.h"
-#include "lcd_hd44780_driver.h"
+#include "drv_lcd_hd44780.h"
 #include "port.h"
 #include "psc_driver.h"
 #include "ui_fsm.h"

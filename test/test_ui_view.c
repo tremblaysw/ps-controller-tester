@@ -1,5 +1,5 @@
 #include "app_config.h"
-#include "mock_lcd_hd44780_driver.h"
+#include "mock_drv_lcd_hd44780.h"
 #include "ui_view_assets.h"
 #include "ui_view.h"
 #include "unity.h"

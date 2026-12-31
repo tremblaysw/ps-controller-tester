@@ -1,7 +1,7 @@
 #ifndef MOCK_LCD_HD44780_DRIVER_H
 #define MOCK_LCD_HD44780_DRIVER_H
 
-#include "lcd_hd44780_driver.h"
+#include "drv_lcd_hd44780.h"
 
 
 void mock_lcd_reset(void);

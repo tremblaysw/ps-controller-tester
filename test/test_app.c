@@ -2,7 +2,7 @@
 #include "app_config.h"
 #include "mock_drv_button.h"
 #include "mock_hal_timer.h"
-#include "mock_lcd_hd44780_driver.h"
+#include "mock_drv_lcd_hd44780.h"
 #include "mock_psc_driver.h"
 #include "ui_fsm.h"
 #include "ui_view_assets.h"

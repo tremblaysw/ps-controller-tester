@@ -1,6 +1,6 @@
 #include "ui_view.h"
 #include "app_config.h"
-#include "lcd_hd44780_driver.h"
+#include "drv_lcd_hd44780.h"
 #include "ui_view_assets.h"
 #include <string.h>
 
