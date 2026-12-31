@@ -25,7 +25,7 @@ void tearDown(void)
 {
 }
 
-void test_lcd_driver_init_waits_for_power_up_and_sends_init_sequence(void)
+void test_lcd_init_waits_for_power_up_and_sends_init_sequence(void)
 {
     lcd_init();
 
@@ -56,7 +56,7 @@ void test_lcd_driver_init_waits_for_power_up_and_sends_init_sequence(void)
     TEST_ASSERT_EQUAL_UINT8(HAL_GPIO_LOW, state);
 }
 
-void test_lcd_driver_putc_sets_rs_high_transfers_char_and_pulses_en_high_then_low(void)
+void test_lcd_putc_sets_rs_high_transfers_char_and_pulses_en_high_then_low(void)
 {
     lcd_putc('A');
 
@@ -82,7 +82,7 @@ void test_lcd_driver_putc_sets_rs_high_transfers_char_and_pulses_en_high_then_lo
     TEST_ASSERT_GREATER_OR_EQUAL_UINT32(WRITE_DELAY_US, mock_hal_timer_get_total_delay_us());
 }
 
-void test_lcd_driver_clear_sets_rs_low_sends_0x01_waits_for_clear_delay_and_pulses_en_high_then_low(void)
+void test_lcd_clear_sets_rs_low_sends_0x01_waits_for_clear_delay_and_pulses_en_high_then_low(void)
 {
     lcd_clear();
 
@@ -108,7 +108,7 @@ void test_lcd_driver_clear_sets_rs_low_sends_0x01_waits_for_clear_delay_and_puls
     TEST_ASSERT_GREATER_OR_EQUAL_UINT32(CLEAR_DELAY_US, mock_hal_timer_get_total_delay_us());
 }
 
-void test_lcd_driver_set_cursor_sends_ddram_address_for_row_0(void)
+void test_lcd_set_cursor_sends_ddram_address_for_row_0(void)
 {
     lcd_set_cursor(0u, 2u);
 
@@ -123,7 +123,7 @@ void test_lcd_driver_set_cursor_sends_ddram_address_for_row_0(void)
     TEST_ASSERT_EQUAL_HEX8(0x80u + 2u, mock_hal_spi_get_tx_byte(0u));
 }
 
-void test_lcd_driver_set_cursor_sends_ddram_address_for_row_1(void)
+void test_lcd_set_cursor_sends_ddram_address_for_row_1(void)
 {
     lcd_set_cursor(1u, 7u);
 
@@ -138,7 +138,7 @@ void test_lcd_driver_set_cursor_sends_ddram_address_for_row_1(void)
     TEST_ASSERT_EQUAL_HEX8(0xC0u + 7u, mock_hal_spi_get_tx_byte(0u));
 }
 
-void test_lcd_driver_set_cursor_ignores_out_of_bounds_coordinates(void)
+void test_lcd_set_cursor_ignores_out_of_bounds_coordinates(void)
 {
     lcd_set_cursor(LCD_ROWS, 0u);
     lcd_set_cursor(0u, LCD_COLS);
@@ -177,7 +177,7 @@ void test_lcd_puts_ignores_null_pointer(void)
     TEST_ASSERT_EQUAL_UINT8(0u, mock_hal_spi_get_tx_count());
 }
 
-void test_lcd_driver_puts_truncates_strings_longer_than_lcd_cols(void)
+void test_lcd_puts_truncates_strings_longer_than_lcd_cols(void)
 {
     const char *str = "this is a longer testing string that should get truncated at LCD_COLS length";
 
@@ -198,7 +198,7 @@ void test_lcd_driver_puts_truncates_strings_longer_than_lcd_cols(void)
     }
 }
 
-void test_lcd_driver_create_char_sets_cgram_address_writes_8_rows_and_restores_ddram(void)
+void test_lcd_create_char_sets_cgram_address_writes_8_rows_and_restores_ddram(void)
 {
     const uint8_t triangle_glyph[LCD_CUSTOM_CHAR_ROWS] = {
         0x00u, 0x04u, 0x0Au, 0x0Au, 0x11u, 0x11u, 0x1Fu, 0x00u
@@ -236,7 +236,7 @@ void test_lcd_driver_create_char_sets_cgram_address_writes_8_rows_and_restores_d
     TEST_ASSERT_EQUAL_UINT8(HAL_GPIO_LOW, state);
 }
 
-void test_lcd_driver_create_char_ignores_invalid_location(void)
+void test_lcd_create_char_ignores_invalid_location(void)
 {
     const uint8_t dummy_glyph[LCD_CUSTOM_CHAR_ROWS] = { 0u };
 
@@ -245,7 +245,7 @@ void test_lcd_driver_create_char_ignores_invalid_location(void)
     TEST_ASSERT_EQUAL_UINT8(0u, mock_hal_spi_get_tx_count());
 }
 
-void test_lcd_driver_create_char_ignores_null_charmap(void)
+void test_lcd_create_char_ignores_null_charmap(void)
 {
     lcd_create_char(1u, NULL);
 
@@ -256,18 +256,18 @@ int main(void)
 {
     UNITY_BEGIN();
 
-    RUN_TEST(test_lcd_driver_init_waits_for_power_up_and_sends_init_sequence);
-    RUN_TEST(test_lcd_driver_putc_sets_rs_high_transfers_char_and_pulses_en_high_then_low);
-    RUN_TEST(test_lcd_driver_clear_sets_rs_low_sends_0x01_waits_for_clear_delay_and_pulses_en_high_then_low);
-    RUN_TEST(test_lcd_driver_set_cursor_sends_ddram_address_for_row_0);
-    RUN_TEST(test_lcd_driver_set_cursor_sends_ddram_address_for_row_1);
-    RUN_TEST(test_lcd_driver_set_cursor_ignores_out_of_bounds_coordinates);
+    RUN_TEST(test_lcd_init_waits_for_power_up_and_sends_init_sequence);
+    RUN_TEST(test_lcd_putc_sets_rs_high_transfers_char_and_pulses_en_high_then_low);
+    RUN_TEST(test_lcd_clear_sets_rs_low_sends_0x01_waits_for_clear_delay_and_pulses_en_high_then_low);
+    RUN_TEST(test_lcd_set_cursor_sends_ddram_address_for_row_0);
+    RUN_TEST(test_lcd_set_cursor_sends_ddram_address_for_row_1);
+    RUN_TEST(test_lcd_set_cursor_ignores_out_of_bounds_coordinates);
     RUN_TEST(test_lcd_puts_transfers_each_character_with_rs_high);
     RUN_TEST(test_lcd_puts_ignores_null_pointer);
-    RUN_TEST(test_lcd_driver_puts_truncates_strings_longer_than_lcd_cols);
-    RUN_TEST(test_lcd_driver_create_char_sets_cgram_address_writes_8_rows_and_restores_ddram);
-    RUN_TEST(test_lcd_driver_create_char_ignores_invalid_location);
-    RUN_TEST(test_lcd_driver_create_char_ignores_null_charmap);
+    RUN_TEST(test_lcd_puts_truncates_strings_longer_than_lcd_cols);
+    RUN_TEST(test_lcd_create_char_sets_cgram_address_writes_8_rows_and_restores_ddram);
+    RUN_TEST(test_lcd_create_char_ignores_invalid_location);
+    RUN_TEST(test_lcd_create_char_ignores_null_charmap);
 
     return UNITY_END();
 }
