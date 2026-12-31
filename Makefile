@@ -109,13 +109,13 @@ $(HOST_DIR)/%.o: %.c
 
 
 # Explicit per-test dependencies
-$(HOST_DIR)/test_sr_74hc595_driver: \
-	$(HOST_DIR)/src/drivers/sr_74hc595_driver.o \
+$(HOST_DIR)/test_drv_sr_74hc595: \
+	$(HOST_DIR)/src/drivers/drv_sr_74hc595.o \
 	$(HAL_MOCK_OBJS)
 
 $(HOST_DIR)/test_drv_lcd_hd44780: \
 	$(HOST_DIR)/src/drivers/drv_lcd_hd44780.o \
-	$(HOST_DIR)/src/drivers/sr_74hc595_driver.o \
+	$(HOST_DIR)/src/drivers/drv_sr_74hc595.o \
 	$(HAL_MOCK_OBJS)
 
 $(HOST_DIR)/test_drv_button: \
